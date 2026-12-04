@@ -1,0 +1,32 @@
+---
+layout: default
+---
+<div class="container page-container">
+  <header class="page-header">
+    <h1>{{ page.title }}</h1>
+    {% if page.subtitle %}
+      <p class="page-subtitle">{{ page.subtitle }}</p>
+    {% endif %}
+  </header>
+
+  {% assign stripped_content = content | strip %}
+  {% if stripped_content != "" %}
+    <div class="collection-intro prose">
+      {{ content }}
+    </div>
+  {% endif %}
+
+  {% assign items = site[page.collection_name] | sort: "date" | reverse %}
+  {% if items.size > 0 %}
+    <div class="card-grid">
+      {% for entry in items %}
+        {% include item_card.html item=entry %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-state">
+      Nothing published here yet. Add a Markdown file to
+      <code>_{{ page.collection_name }}/</code> to populate this page.
+    </p>
+  {% endif %}
+</div>

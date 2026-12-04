@@ -1,0 +1,82 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="container">
+    <h1 class="hero-title">{{ page.headline | default: site.title }}</h1>
+    {% if page.tagline %}
+      <p class="hero-tagline">{{ page.tagline }}</p>
+    {% endif %}
+
+    {% assign stripped_content = content | strip %}
+    {% if stripped_content != "" %}
+      <div class="hero-intro prose">
+        {{ content }}
+      </div>
+    {% endif %}
+
+    <div class="hero-actions" aria-label="Portfolio sections">
+      <a class="btn btn-primary" href="{{ '/engineering/' | relative_url }}">Engineering</a>
+      <a class="btn btn-secondary" href="{{ '/games/' | relative_url }}">Games</a>
+      <a class="btn btn-secondary" href="{{ '/music/' | relative_url }}">Music</a>
+      <a class="btn btn-ghost" href="{{ '/about/' | relative_url }}">About Me &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Engineering</h2>
+      <a class="section-more" href="{{ '/engineering/' | relative_url }}">View all &rarr;</a>
+    </div>
+    {% assign eng_items = site.engineering | sort: "date" | reverse %}
+    {% if eng_items.size > 0 %}
+      <div class="card-grid">
+        {% for entry in eng_items limit: 3 %}
+          {% include item_card.html item=entry %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-state">Engineering projects coming soon.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Games</h2>
+      <a class="section-more" href="{{ '/games/' | relative_url }}">View all &rarr;</a>
+    </div>
+    {% assign game_items = site.games | sort: "date" | reverse %}
+    {% if game_items.size > 0 %}
+      <div class="card-grid">
+        {% for entry in game_items limit: 3 %}
+          {% include item_card.html item=entry %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-state">Games coming soon.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Music</h2>
+      <a class="section-more" href="{{ '/music/' | relative_url }}">View all &rarr;</a>
+    </div>
+    {% assign music_items = site.music | sort: "date" | reverse %}
+    {% if music_items.size > 0 %}
+      <div class="card-grid">
+        {% for entry in music_items limit: 3 %}
+          {% include item_card.html item=entry %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-state">Music coming soon.</p>
+    {% endif %}
+  </div>
+</section>

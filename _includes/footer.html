@@ -1,0 +1,33 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-copy">&copy; {{ 'now' | date: '%Y' }} {{ site.title }}</p>
+
+    <div class="footer-links">
+      <nav class="footer-nav" aria-label="Footer navigation">
+        {% for item in site.navigation %}
+          <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+
+      {% if site.social %}
+        <ul class="social-links" aria-label="External profiles">
+          {% if site.social.github and site.social.github != "" %}
+            <li><a href="{{ site.social.github }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          {% endif %}
+          {% if site.social.linkedin and site.social.linkedin != "" %}
+            <li><a href="{{ site.social.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          {% endif %}
+          {% if site.social.itch and site.social.itch != "" %}
+            <li><a href="{{ site.social.itch }}" target="_blank" rel="noopener noreferrer">itch.io</a></li>
+          {% endif %}
+          {% if site.social.bandcamp and site.social.bandcamp != "" %}
+            <li><a href="{{ site.social.bandcamp }}" target="_blank" rel="noopener noreferrer">Bandcamp</a></li>
+          {% endif %}
+          {% if site.social.email and site.social.email != "" %}
+            <li><a href="{{ site.social.email }}">Email</a></li>
+          {% endif %}
+        </ul>
+      {% endif %}
+    </div>
+  </div>
+</footer>

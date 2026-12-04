@@ -1,0 +1,75 @@
+---
+layout: default
+---
+<div class="container page-container">
+  <article class="item-article">
+    {% if page.section_url and page.section_title %}
+      <nav class="breadcrumb" aria-label="Section back link">
+        <a class="back-link" href="{{ page.section_url | relative_url }}">&larr; Back to {{ page.section_title }}</a>
+      </nav>
+    {% endif %}
+
+    <header class="item-header">
+      {% if page.year or page.role or page.platform or page.duration %}
+        <p class="item-meta">
+          {% assign has_meta = false %}
+          {% if page.year %}<span>{{ page.year }}</span>{% assign has_meta = true %}{% endif %}
+          {% if page.role %}{% if has_meta %}<span aria-hidden="true">·</span>{% endif %}<span>{{ page.role }}</span>{% assign has_meta = true %}{% endif %}
+          {% if page.platform %}{% if has_meta %}<span aria-hidden="true">·</span>{% endif %}<span>{{ page.platform }}</span>{% assign has_meta = true %}{% endif %}
+          {% if page.duration %}{% if has_meta %}<span aria-hidden="true">·</span>{% endif %}<span>{{ page.duration }}</span>{% endif %}
+        </p>
+      {% endif %}
+
+      <h1>{{ page.title }}</h1>
+
+      {% if page.summary %}
+        <p class="item-summary">{{ page.summary }}</p>
+      {% endif %}
+
+      {% if page.tags and page.tags.size > 0 %}
+        <ul class="tag-list" aria-label="Tags">
+          {% for tag in page.tags %}
+            <li class="tag">{{ tag }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% if page.link %}
+        <div class="item-actions">
+          <a class="btn btn-primary" href="{{ page.link }}" target="_blank" rel="noopener noreferrer">
+            {{ page.link_label | default: "Visit Project" }} &#8599;
+          </a>
+        </div>
+      {% endif %}
+    </header>
+
+    {% if page.image %}
+      <figure class="item-media">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}" />
+      </figure>
+    {% endif %}
+
+    {% if page.audio %}
+      <div class="item-audio">
+        <audio controls preload="metadata" src="{{ page.audio | relative_url }}">
+          Your browser does not support audio playback.
+        </audio>
+      </div>
+    {% endif %}
+
+    {% if page.embed %}
+      <div class="item-embed">
+        <iframe
+          src="{{ page.embed }}"
+          title="{{ page.title }}"
+          loading="lazy"
+          allowfullscreen
+        ></iframe>
+      </div>
+    {% endif %}
+
+    <div class="prose">
+      {{ content }}
+    </div>
+  </article>
+</div>
