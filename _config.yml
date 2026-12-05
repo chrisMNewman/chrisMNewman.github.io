@@ -1,0 +1,70 @@
+title: "Chris Newman"
+description: "Engineering career, games, and music by Chris Newman."
+url: "https://www.newman-chris.com"
+baseurl: ""
+
+markdown: kramdown
+
+# Top navigation links (displayed in header and footer)
+navigation:
+  - title: Engineering
+    url: /engineering/
+  - title: Games
+    url: /games/
+  - title: Music
+    url: /music/
+  - title: About
+    url: /about/
+
+# Social & external profile links (leave blank or commented out to hide)
+social:
+  github: "https://github.com/chrisMNewman"
+  # linkedin: "https://www.linkedin.com/in/your-handle"
+  # itch: "https://your-handle.itch.io"
+  # bandcamp: "https://your-handle.bandcamp.com"
+  # email: "mailto:you@example.com"
+
+# Content collections: drop a new .md file into _engineering/, _games/, or _music/
+collections:
+  engineering:
+    output: true
+    permalink: /engineering/:name/
+  games:
+    output: true
+    permalink: /games/:name/
+  music:
+    output: true
+    permalink: /music/:name/
+
+# Automatic defaults so individual project/game/track Markdown files stay minimal
+defaults:
+  - scope:
+      path: ""
+      type: "engineering"
+    values:
+      layout: item
+      section_title: "Engineering"
+      section_url: "/engineering/"
+  - scope:
+      path: ""
+      type: "games"
+    values:
+      layout: item
+      section_title: "Games"
+      section_url: "/games/"
+  - scope:
+      path: ""
+      type: "music"
+    values:
+      layout: item
+      section_title: "Music"
+      section_url: "/music/"
+
+# Excluded from the published site.
+# To make the campfire app accessible at /campfire/ later, remove "- campfire" below.
+exclude:
+  - campfire
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

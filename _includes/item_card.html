@@ -1,0 +1,53 @@
+{% assign item = include.item %}
+<article class="card">
+  {% if item.image %}
+    <a class="card-media" href="{{ item.url | relative_url }}">
+      <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item.title }}" loading="lazy" />
+    </a>
+  {% endif %}
+
+  <div class="card-body">
+    {% if item.year or item.role or item.platform or item.duration %}
+      <p class="card-meta">
+        {% assign has_meta = false %}
+        {% if item.year %}<span>{{ item.year }}</span>{% assign has_meta = true %}{% endif %}
+        {% if item.role %}{% if has_meta %}<span aria-hidden="true">·</span>{% endif %}<span>{{ item.role }}</span>{% assign has_meta = true %}{% endif %}
+        {% if item.platform %}{% if has_meta %}<span aria-hidden="true">·</span>{% endif %}<span>{{ item.platform }}</span>{% assign has_meta = true %}{% endif %}
+        {% if item.duration %}{% if has_meta %}<span aria-hidden="true">·</span>{% endif %}<span>{{ item.duration }}</span>{% endif %}
+      </p>
+    {% endif %}
+
+    <h3 class="card-title">
+      <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+    </h3>
+
+    {% if item.summary %}
+      <p class="card-summary">{{ item.summary }}</p>
+    {% endif %}
+
+    {% if item.audio %}
+      <div class="card-audio">
+        <audio controls preload="none" src="{{ item.audio | relative_url }}">
+          Your browser does not support audio playback.
+        </audio>
+      </div>
+    {% endif %}
+
+    {% if item.tags and item.tags.size > 0 %}
+      <ul class="tag-list" aria-label="Tags">
+        {% for tag in item.tags %}
+          <li class="tag">{{ tag }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+
+  <div class="card-footer">
+    <a class="card-link" href="{{ item.url | relative_url }}">Read more &rarr;</a>
+    {% if item.link %}
+      <a class="card-ext-link" href="{{ item.link }}" target="_blank" rel="noopener noreferrer">
+        {{ item.link_label | default: "Visit" }} &#8599;
+      </a>
+    {% endif %}
+  </div>
+</article>
