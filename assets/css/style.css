@@ -236,12 +236,10 @@ a:hover {
   opacity: 0.9;
 }
 
-.brand-mark {
-  width: 0.9rem;
-  height: 0.9rem;
-  border-radius: 3px;
-  background-color: var(--accent-engineering);
-  border: var(--border-w) solid var(--border);
+.brand-logo {
+  height: 1.9rem;
+  width: auto;
+  display: block;
   flex-shrink: 0;
 }
 
