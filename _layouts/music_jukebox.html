@@ -116,7 +116,7 @@ layout: default
 
       <div class="jukebox-selector">
         <div class="jb-selector-header">
-          <span class="jb-selector-title">Select a Track</span>
+          <span class="jb-selector-title">Tracks</span>
           <span class="jb-selector-count">{{ tracks.size }} {% if tracks.size == 1 %}track{% else %}tracks{% endif %}</span>
         </div>
 
@@ -155,7 +155,7 @@ layout: default
 
       <div class="jukebox-notes">
         <div class="jb-notes-body">
-          <h3 class="jb-notes-heading">Liner Notes</h3>
+          <h3 class="jb-notes-heading">Track Notes</h3>
           <p id="jb-notes" class="jb-notes-text">{{ first_track.notes | default: "Select any track above to view notes." }}</p>
         </div>
       </div>
