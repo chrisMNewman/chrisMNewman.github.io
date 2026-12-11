@@ -1,0 +1,214 @@
+---
+layout: default
+---
+<div class="container page-container" data-section="music">
+  <header class="page-header">
+    <div class="page-heading">
+      <span class="section-dot section-dot--lg" aria-hidden="true"></span>
+      <h1>{{ page.title }}</h1>
+    </div>
+    {% if page.subtitle %}
+      <p class="page-subtitle">{{ page.subtitle }}</p>
+    {% endif %}
+  </header>
+
+  {% assign stripped_content = content | strip %}
+  {% if stripped_content != "" %}
+    <div class="collection-intro prose">
+      {{ content }}
+    </div>
+  {% endif %}
+
+  {% assign tracks = site.data.tracks %}
+  {% if tracks and tracks.size > 0 %}
+    {% assign letters = "A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z" | split: "," %}
+    {% assign first_track = tracks[0] %}
+
+    <section id="jukebox" class="jukebox" aria-label="Music Jukebox">
+      <div class="jukebox-top-bar">
+        <span class="jb-cabinet-label">JUKEBOX</span>
+        <div class="jb-top-actions">
+          <button
+            id="jb-lounge-toggle"
+            class="jb-lounge-btn"
+            type="button"
+            aria-pressed="false"
+            title="Dim the page into a calm focused listening atmosphere"
+          >Lounge Mode</button>
+        </div>
+      </div>
+
+      <div class="jb-lounge-bar">
+        <span class="jb-lounge-indicator">LOUNGE MODE</span>
+        <button id="jb-lounge-exit" class="jb-lounge-exit" type="button">Exit Lounge Mode</button>
+      </div>
+
+      <div class="jukebox-deck">
+        <div class="jukebox-art">
+          <img id="jb-cover" class="jb-cover" src="" alt="" hidden />
+          <div id="jb-vinyl" class="jb-vinyl" aria-hidden="true">
+            <div class="jb-vinyl-grooves"></div>
+            <div class="jb-vinyl-label">
+              <span id="jb-vinyl-code" class="jb-vinyl-code">A1</span>
+              <span class="jb-vinyl-spindle"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="jukebox-display">
+          <div class="jb-meta-row">
+            <span id="jb-meta" class="jb-meta">A1{% if first_track.year %} &middot; {{ first_track.year }}{% endif %}{% if first_track.album %} &middot; {{ first_track.album }}{% endif %}</span>
+            <div class="jb-eq" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <h2 id="jb-title" class="jb-title">{{ first_track.title }}</h2>
+          <p id="jb-summary" class="jb-summary"{% unless first_track.summary %} hidden{% endunless %}>{{ first_track.summary }}</p>
+
+          <ul id="jb-tags" class="tag-list" aria-label="Track tags">
+            {% for tag in first_track.tags %}
+              <li class="tag">{{ tag }}</li>
+            {% endfor %}
+          </ul>
+
+          <div class="jb-progress">
+            <span id="jb-current-time" class="jb-time">0:00</span>
+            <input
+              id="jb-seek"
+              class="jb-range"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+              aria-label="Seek track position"
+            />
+            <span id="jb-duration" class="jb-time">{{ first_track.duration | default: "0:00" }}</span>
+          </div>
+
+          <div class="jb-controls">
+            <div class="jb-transport">
+              <button id="jb-prev" class="btn btn-secondary jb-btn" type="button" aria-label="Previous track">Prev</button>
+              <button id="jb-play" class="btn btn-primary jb-btn jb-btn-play" type="button">Play</button>
+              <button id="jb-next" class="btn btn-secondary jb-btn" type="button" aria-label="Next track">Next</button>
+              <button id="jb-shuffle" class="btn btn-secondary jb-btn jb-toggle-btn" type="button" aria-pressed="false">Shuffle</button>
+              <button id="jb-loop" class="btn btn-secondary jb-btn jb-toggle-btn" type="button" aria-pressed="false">Loop</button>
+            </div>
+
+            <div class="jb-volume">
+              <button id="jb-mute" class="btn btn-secondary jb-btn jb-mute-btn" type="button" aria-label="Mute or unmute" aria-pressed="false">Vol</button>
+              <input
+                id="jb-volume"
+                class="jb-range jb-volume-range"
+                type="range"
+                min="0"
+                max="1"
+                step="0.05"
+                value="0.85"
+                aria-label="Volume"
+              />
+            </div>
+          </div>
+
+          <p id="jb-notice" class="jb-notice" hidden></p>
+        </div>
+      </div>
+
+      <div class="jukebox-selector">
+        <div class="jb-selector-header">
+          <span class="jb-selector-title">Tracks</span>
+          <span class="jb-selector-count">{{ tracks.size }} {% if tracks.size == 1 %}track{% else %}tracks{% endif %}</span>
+        </div>
+
+        <div class="jb-slot-grid" role="list" aria-label="Track selector">
+          {% for track in tracks %}
+            {% assign row_idx = forloop.index0 | divided_by: 4 %}
+            {% assign col_num = forloop.index0 | modulo: 4 | plus: 1 %}
+            {% assign slot_letter = letters[row_idx] | default: "Z" %}
+            {% assign slot_code = slot_letter | append: col_num %}
+            <button
+              type="button"
+              role="listitem"
+              class="jb-slot{% if forloop.first %} jb-slot--active{% endif %}"
+              data-index="{{ forloop.index0 }}"
+              data-id="{{ track.id }}"
+              aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+            >
+              <span class="jb-slot-code">{{ slot_code }}</span>
+              <span class="jb-slot-info">
+                <span class="jb-slot-title">{{ track.title }}</span>
+                {% if track.year or track.album %}
+                  <span class="jb-slot-sub">
+                    {% if track.year %}{{ track.year }}{% endif %}
+                    {% if track.year and track.album %} &middot; {% endif %}
+                    {% if track.album %}{{ track.album }}{% endif %}
+                  </span>
+                {% endif %}
+              </span>
+              {% if track.duration %}
+                <span class="jb-slot-dur">{{ track.duration }}</span>
+              {% endif %}
+            </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="jukebox-notes">
+        <div class="jb-notes-body">
+          <h3 class="jb-notes-heading">Track Notes</h3>
+          <p id="jb-notes" class="jb-notes-text">{{ first_track.notes | default: "Select any track above to view notes." }}</p>
+        </div>
+      </div>
+    </section>
+
+    <audio id="jb-audio" preload="metadata"></audio>
+
+    <script id="jukebox-tracks" type="application/json">
+[
+{% for track in tracks %}
+  {% assign row_idx = forloop.index0 | divided_by: 4 %}
+  {% assign col_num = forloop.index0 | modulo: 4 | plus: 1 %}
+  {% assign slot_letter = letters[row_idx] | default: "Z" %}
+  {% assign slot_code = slot_letter | append: col_num %}
+  {% assign track_audio = "" %}
+  {% if track.audio %}
+    {% if track.audio contains "://" %}
+      {% assign track_audio = track.audio %}
+    {% else %}
+      {% assign track_audio = track.audio | relative_url %}
+    {% endif %}
+  {% endif %}
+  {% assign track_image = "" %}
+  {% if track.image %}
+    {% if track.image contains "://" %}
+      {% assign track_image = track.image %}
+    {% else %}
+      {% assign track_image = track.image | relative_url %}
+    {% endif %}
+  {% endif %}
+  {% unless forloop.first %},{% endunless %}{
+    "slot": {{ slot_code | jsonify }},
+    "id": {{ track.id | default: slot_code | jsonify }},
+    "title": {{ track.title | default: "Untitled Track" | jsonify }},
+    "year": {{ track.year | jsonify }},
+    "duration": {{ track.duration | jsonify }},
+    "album": {{ track.album | jsonify }},
+    "summary": {{ track.summary | jsonify }},
+    "tags": {{ track.tags | jsonify }},
+    "audio": {{ track_audio | jsonify }},
+    "image": {{ track_image | jsonify }},
+    "link": {{ track.link | jsonify }},
+    "link_label": {{ track.link_label | default: "Listen" | jsonify }},
+    "notes": {{ track.notes | jsonify }}
+  }
+{% endfor %}
+]
+    </script>
+
+    <script src="{{ '/assets/js/jukebox.js' | relative_url }}" defer></script>
+  {% else %}
+    <p class="empty-state">
+      No tracks published yet. Add track entries to <code>_data/tracks.yml</code> to populate the jukebox.
+    </p>
+  {% endif %}
+</div>

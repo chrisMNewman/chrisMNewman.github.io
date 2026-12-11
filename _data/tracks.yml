@@ -1,0 +1,59 @@
+# ==============================================================================
+# Music Jukebox Tracklist
+# ------------------------------------------------------------------------------
+# Add a new entry here whenever you want to add a track to /music/.
+# Tracks appear in the exact order listed below (slot codes A1, A2, A3... are
+# assigned automatically).
+#
+# Supported fields per track:
+#   id:         URL slug used for direct links like /music/#late-night-sketch
+#   title:      Track title
+#   year:       Release year
+#   duration:   Display length (e.g. "3:24")
+#   album:      Optional album, EP, or project name
+#   summary:    Short 1-2 sentence description shown on the deck & Home card
+#   tags:       Optional list of genre/mood tags
+#   audio:      Path to an .mp3/.m4a/.ogg in assets/audio/ (or a direct URL)
+#   image:      Optional cover art path in assets/images/
+#   link:       Optional external link (Bandcamp, YouTube, SoundCloud, etc.)
+#   link_label: Optional button label for the external link (default: "Listen")
+#   notes:      Optional liner notes shown below the jukebox when selected
+# ==============================================================================
+
+- id: sample-track-1
+  title: "Sample Track — Late Night Sketch"
+  year: 2026
+  duration: "3:24"
+  album: "Demo Tape"
+  summary: "An editable starter track showing how music appears in the jukebox."
+  tags:
+    - Original
+    - Instrumental
+  # Drop an audio file in assets/audio/ and uncomment the line below:
+  # audio: /assets/audio/late-night-sketch.mp3
+  # Optional cover art in assets/images/:
+  # image: /assets/images/late-night-sketch.jpg
+  # Optional external link (e.g. Bandcamp, YouTube, SoundCloud):
+  # link: "https://..."
+  # link_label: "Bandcamp"
+  notes: >
+    Starter track entry in _data/tracks.yml. Drop your .mp3 or .ogg file into
+    assets/audio/ and set the `audio:` field above to play it directly in the
+    jukebox.
+
+- id: sample-track-2
+  title: "Sample Track — Overworld Loop"
+  year: 2025
+  duration: "2:48"
+  album: "Game Prototypes"
+  summary: "A second starter track demonstrating slot switching, next/prev, and shuffle."
+  tags:
+    - Soundtrack
+    - Synth
+  # audio: /assets/audio/overworld-loop.mp3
+  # image: /assets/images/overworld-loop.jpg
+  # link: "https://..."
+  # link_label: "Bandcamp"
+  notes: >
+    Second starter slot in _data/tracks.yml. Replace or duplicate these entries to
+    build out your jukebox tracklist.

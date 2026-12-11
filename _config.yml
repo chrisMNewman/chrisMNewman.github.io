@@ -24,7 +24,8 @@ social:
   # bandcamp: "https://your-handle.bandcamp.com"
   # email: "mailto:you@example.com"
 
-# Content collections: drop a new .md file into _engineering/, _games/, or _music/
+# Content collections: drop a new .md file into _engineering/ or _games/
+# (Music tracks live in _data/tracks.yml for the Jukebox page.)
 collections:
   engineering:
     output: true
@@ -32,11 +33,8 @@ collections:
   games:
     output: true
     permalink: /games/:name/
-  music:
-    output: true
-    permalink: /music/:name/
 
-# Automatic defaults so individual project/game/track Markdown files stay minimal
+# Automatic defaults so individual project/game Markdown files stay minimal
 defaults:
   - scope:
       path: ""
@@ -52,13 +50,6 @@ defaults:
       layout: item
       section_title: "Games"
       section_url: "/games/"
-  - scope:
-      path: ""
-      type: "music"
-    values:
-      layout: item
-      section_title: "Music"
-      section_url: "/music/"
 
 # Excluded from the published site.
 # To make the campfire app accessible at /campfire/ later, remove "- campfire" below.

@@ -1,0 +1,716 @@
+/* ==========================================================================
+   Music Jukebox — Matte Bauhaus + Crisp Ink + Flat Offset
+   Inherits Dark (Matte Charcoal Pop) and Light (Lavender Fog) tokens.
+   ========================================================================== */
+
+.jukebox {
+  background-color: var(--surface);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* Top Bar */
+.jukebox-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.35rem;
+  background-color: var(--section-accent);
+  color: var(--btn-text);
+  border-bottom: var(--border-w) solid var(--border);
+}
+
+.jb-cabinet-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.jb-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.jb-lounge-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.62rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background-color: var(--bg);
+  color: var(--ink);
+  border: var(--border-w) solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.jb-lounge-btn:hover {
+  transform: translateY(-1px);
+  background-color: var(--surface-hover);
+}
+
+.jb-lounge-bar {
+  display: none;
+}
+
+/* Now Playing Deck */
+.jukebox-deck {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: center;
+  padding: 1.65rem 1.5rem;
+  background-color: var(--hero-bg);
+  border-bottom: var(--border-w) solid var(--border);
+}
+
+.jukebox-art {
+  width: 184px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--surface);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-btn);
+  overflow: hidden;
+  padding: 0.85rem;
+}
+
+.jukebox-art.has-cover {
+  padding: 0;
+}
+
+.jb-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.jb-cover[hidden],
+.jb-vinyl[hidden],
+.jb-summary[hidden],
+.jb-notice[hidden],
+.jb-ext-link[hidden] {
+  display: none;
+}
+
+/* Geometric Matte Vinyl Disc */
+.jb-vinyl {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--bg);
+  border: var(--border-w) solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: jb-spin 9s linear infinite;
+  animation-play-state: paused;
+}
+
+.jukebox.is-playing .jb-vinyl {
+  animation-play-state: running;
+}
+
+.jb-vinyl-grooves {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: 2px dashed var(--border-subtle);
+  pointer-events: none;
+}
+
+.jb-vinyl-label {
+  position: relative;
+  width: 46%;
+  height: 46%;
+  border-radius: 50%;
+  background-color: var(--section-accent);
+  border: var(--border-w) solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+}
+
+.jb-vinyl-code {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--btn-text);
+  line-height: 1;
+}
+
+.jb-vinyl-spindle {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+}
+
+@keyframes jb-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Track Info & Controls */
+.jukebox-display {
+  min-width: 0;
+}
+
+.jb-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.jb-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-subtle);
+}
+
+/* 4-Bar Matte Equalizer */
+.jb-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.jb-eq span {
+  width: 4px;
+  height: 4px;
+  background-color: var(--section-accent);
+  border-radius: 1px;
+  transition: height 150ms ease;
+}
+
+.jukebox.is-playing .jb-eq span:nth-child(1) {
+  animation: jb-eq 0.75s ease-in-out infinite alternate;
+}
+.jukebox.is-playing .jb-eq span:nth-child(2) {
+  animation: jb-eq 0.55s ease-in-out 0.15s infinite alternate;
+}
+.jukebox.is-playing .jb-eq span:nth-child(3) {
+  animation: jb-eq 0.85s ease-in-out 0.08s infinite alternate;
+}
+.jukebox.is-playing .jb-eq span:nth-child(4) {
+  animation: jb-eq 0.65s ease-in-out 0.22s infinite alternate;
+}
+
+@keyframes jb-eq {
+  from {
+    height: 4px;
+  }
+  to {
+    height: 16px;
+  }
+}
+
+.jb-title {
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  margin: 0;
+}
+
+.jb-summary {
+  margin: 0.5rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+}
+
+.jukebox-display .tag-list {
+  margin-top: 0.75rem;
+}
+
+/* Progress Scrubber */
+.jb-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+}
+
+.jb-time {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 2.75rem;
+}
+
+.jb-time:last-child {
+  text-align: right;
+}
+
+.jb-range {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 6px;
+  accent-color: var(--section-accent);
+  cursor: pointer;
+}
+
+.jb-range:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Transport & Volume */
+.jb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.jb-transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.jb-btn {
+  padding: 0.44rem 0.85rem;
+  font-size: 0.85rem;
+}
+
+.jb-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.jb-btn-play {
+  min-width: 5.2rem;
+}
+
+.jb-btn-play:disabled {
+  background-color: var(--bg-subtle);
+  color: var(--ink-muted);
+  border-color: var(--border-subtle);
+  opacity: 1;
+}
+
+.jb-toggle-btn[aria-pressed="true"],
+.jb-mute-btn[aria-pressed="true"] {
+  background-color: var(--section-accent);
+  color: var(--btn-text);
+}
+
+.jb-volume {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.jb-volume-range {
+  width: 88px;
+  flex: 0 0 auto;
+}
+
+.jb-notice {
+  margin: 0.9rem 0 0;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+}
+
+/* Track Selector Bank */
+.jukebox-selector {
+  padding: 1.35rem 1.5rem 1.5rem;
+  background-color: var(--surface);
+  border-bottom: var(--border-w) solid var(--border);
+}
+
+.jb-selector-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.jb-selector-title {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.jb-selector-count {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-subtle);
+}
+
+.jb-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 0.85rem;
+}
+
+.jb-slot {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: var(--bg);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.jb-slot:hover {
+  transform: translateY(-1px);
+  background-color: var(--surface-hover);
+}
+
+.jb-slot--active {
+  background-color: var(--surface-hover);
+  border-color: var(--border);
+  transform: translate(1px, 1px);
+  box-shadow: inset 0 0 0 2px var(--section-accent);
+}
+
+.jb-slot--active:hover {
+  transform: translate(1px, 1px);
+}
+
+.jb-slot-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.3rem;
+  height: 2.3rem;
+  padding: 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+  background-color: var(--surface);
+  border: var(--border-w) solid var(--border);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.jb-slot--active .jb-slot-code {
+  background-color: var(--section-accent);
+  color: var(--btn-text);
+}
+
+.jb-slot-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.jb-slot-title {
+  font-weight: 600;
+  font-size: 0.94rem;
+  line-height: 1.3;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jb-slot-sub {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-subtle);
+  margin-top: 0.15rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jb-slot-dur {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* Liner Notes Footer */
+.jukebox-notes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--card-footer-bg);
+}
+
+.jb-notes-body {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.jb-notes-heading {
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.jb-notes-text {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Lounge Mode — Warm, Deeply Dimmed, Focused Listening Atmosphere
+   ========================================================================== */
+
+.lounge-mode {
+  background-color: #0a0907 !important;
+  background-image: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(214, 154, 66, 0.14) 0%,
+    rgba(154, 96, 38, 0.05) 38%,
+    #0a0907 74%
+  );
+  color: #efe6d5;
+  --bg: #0a0907;
+  --bg-subtle: #14110e;
+  --hero-bg: transparent;
+  --surface: #181511;
+  --surface-hover: #211c16;
+  --border: #322c23;
+  --border-subtle: #28221b;
+  --ink: #efe6d5;
+  --ink-muted: #a89b86;
+  --ink-subtle: #8b7f6d;
+  --btn-text: #120f0b;
+  --section-accent: #d69a42;
+  --shadow-card: none;
+  --shadow-card-hover: none;
+  --shadow-btn: none;
+}
+
+body.lounge-mode {
+  min-height: 100vh;
+}
+
+.lounge-mode .site-header,
+.lounge-mode .site-footer,
+.lounge-mode .page-header,
+.lounge-mode .collection-intro,
+.lounge-mode .jukebox-top-bar,
+.lounge-mode .jukebox-selector,
+.lounge-mode .jukebox-notes,
+.lounge-mode .jb-summary,
+.lounge-mode #jb-tags,
+.lounge-mode #jb-shuffle,
+.lounge-mode #jb-loop {
+  display: none;
+}
+
+.lounge-mode .site-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.lounge-mode .page-container {
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+.lounge-mode .jukebox {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  max-width: 560px;
+  margin: 0 auto;
+  width: 100%;
+  overflow: visible;
+}
+
+.lounge-mode .jb-lounge-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.jb-lounge-indicator {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-subtle);
+}
+
+.jb-lounge-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background-color: rgba(24, 21, 17, 0.85);
+  border: 1.5px solid #3a3126;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.jb-lounge-exit:hover {
+  color: var(--ink);
+  border-color: var(--section-accent);
+  background-color: var(--surface-hover);
+}
+
+.lounge-mode .jukebox-deck {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+  background: transparent;
+  border: none;
+  padding: 0.5rem 0;
+  gap: 1.65rem;
+}
+
+.lounge-mode .jukebox-art {
+  width: 230px;
+  padding: 0.9rem;
+  border-radius: 50%;
+  background: rgba(24, 21, 17, 0.85);
+  border: 2px solid #3a3126;
+  box-shadow: 0 0 60px rgba(214, 154, 66, 0.14);
+}
+
+.lounge-mode .jb-cover {
+  display: none !important;
+}
+
+.lounge-mode .jb-vinyl {
+  display: flex !important;
+  border-color: #3a3126;
+  background-color: #13110e;
+}
+
+.lounge-mode .jb-vinyl-label {
+  border-color: #120f0b;
+}
+
+.lounge-mode .jukebox-display {
+  width: 100%;
+}
+
+.lounge-mode .jb-meta-row {
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.lounge-mode .jb-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.lounge-mode .jb-progress {
+  margin-top: 1.4rem;
+}
+
+.lounge-mode .jb-controls {
+  justify-content: center;
+  margin-top: 1.25rem;
+}
+
+.lounge-mode .jb-btn {
+  border-color: #3a3126;
+}
+
+.lounge-mode .jb-btn-play {
+  border-color: var(--section-accent);
+}
+
+.lounge-mode .jb-btn-play:disabled {
+  background-color: #1b1713;
+  color: #8b7f6d;
+  border-color: #2c251d;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .jb-vinyl,
+  .jukebox.is-playing .jb-eq span {
+    animation: none;
+  }
+}
+
+/* Responsive Mobile Stacking */
+@media (max-width: 720px) {
+  .jukebox-deck {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem;
+  }
+
+  .jukebox-art {
+    width: 148px;
+  }
+
+  .lounge-mode .jukebox-art {
+    width: 180px;
+  }
+
+  .jukebox-selector,
+  .jukebox-notes {
+    padding: 1.15rem 1.25rem;
+  }
+
+  .jb-slot-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jb-volume-range {
+    width: 100px;
+  }
+}

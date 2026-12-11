@@ -12,22 +12,24 @@ A lightweight, Markdown-driven **Jekyll** portfolio hosted on GitHub Pages (`www
 | `index.md` | Home page headline, intro copy, and recent work previews |
 | `engineering.md` | Engineering section intro |
 | `games.md` | Games section intro |
-| `music.md` | Music section intro |
+| `music.md` | Music jukebox page |
 | `about.md` | About Me page |
 | `_engineering/` | Markdown files for each engineering project |
 | `_games/` | Markdown files for each game |
-| `_music/` | Markdown files for each music track or release |
+| `_data/tracks.yml` | Tracklist for the Music Jukebox |
+| `assets/audio/` | Audio files (`.mp3`, `.m4a`, `.ogg`) for the Music Jukebox |
 | `_layouts/` & `_includes/` | Shared HTML page templates and reusable cards |
-| `assets/css/style.css` | Site styles and color/font variables |
+| `assets/css/` & `assets/js/` | Stylesheets (including `jukebox.css`) and client scripts |
 | `campfire/` | Existing campfire app (currently excluded from the published site) |
 
 ---
 
 ## Adding New Content
 
-To add a new item to **Engineering**, **Games**, or **Music**, drop a new `.md` file into `_engineering/`, `_games/`, or `_music/`. It will automatically appear on that section's page (and in the latest items on the Home page), sorted newest-first by `date`.
+### Engineering & Games
+To add a new item to **Engineering** or **Games**, drop a new `.md` file into `_engineering/` or `_games/`. It will automatically appear on that section's page (and in the latest items on the Home page), sorted newest-first by `date`.
 
-### Example `_engineering/my-project.md`
+#### Example `_engineering/my-project.md`
 
 ```markdown
 ---
@@ -48,7 +50,27 @@ Full write-up in plain Markdown goes here.
 ```
 
 * For **Games** (`_games/`), you can also use `platform: "Web / Windows"` and `embed: "https://..."` for an iframe embed.
-* For **Music** (`_music/`), you can also use `duration: "3:42"`, `audio: /assets/audio/track.mp3` (for a built-in HTML audio player), or `embed: "https://..."` (for a Bandcamp/SoundCloud/YouTube iframe).
+
+### Music (Jukebox)
+1. Place your `.mp3`, `.m4a`, or `.ogg` audio file inside `assets/audio/` (create the folder if it doesn't exist yet).
+2. Add a new entry to `_data/tracks.yml` (slot codes `A1`, `A2`, `A3`… are assigned automatically in file order):
+
+```yaml
+- id: paper-lanterns
+  title: "Paper Lanterns"
+  year: 2026
+  duration: "3:24"
+  album: "Late Night Sketches"
+  summary: "Warm electric piano and muted drums."
+  tags:
+    - Original
+    - Instrumental
+  audio: /assets/audio/paper-lanterns.mp3
+  # image: /assets/images/paper-lanterns.jpg
+  link: "https://..."
+  link_label: "Bandcamp"
+  notes: "Optional liner notes displayed below the jukebox."
+```
 
 ---
 
