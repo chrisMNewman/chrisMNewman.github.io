@@ -1,10 +1,10 @@
 ---
-layout: collection_page
+layout: music_jukebox
 title: Music
 subtitle: "Original tracks, compositions, and audio experiments."
 permalink: /music/
-collection_name: music
+extra_css: /assets/css/jukebox.css
 ---
 
-<!-- Edit this intro here; add new items by creating .md files in _music/. -->
-Original instrumental tracks, soundtracks, and studio recordings.
+<!-- Edit this intro here; add or reorder jukebox tracks in _data/tracks.yml. -->
+Pick a track on the jukebox below to listen.

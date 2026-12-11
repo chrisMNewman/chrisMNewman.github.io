@@ -81,11 +81,53 @@ layout: default
       </div>
       <a class="section-more" href="{{ '/music/' | relative_url }}">View all &rarr;</a>
     </div>
-    {% assign music_items = site.music | sort: "date" | reverse %}
-    {% if music_items.size > 0 %}
+    {% assign music_tracks = site.data.tracks %}
+    {% if music_tracks and music_tracks.size > 0 %}
       <div class="card-grid">
-        {% for entry in music_items limit: 3 %}
-          {% include item_card.html item=entry section="music" %}
+        {% for track in music_tracks limit: 3 %}
+          {% assign track_href = '/music/' | relative_url %}
+          {% if track.id %}
+            {% assign track_href = track_href | append: '#' | append: track.id %}
+          {% endif %}
+          <article class="card" data-section="music">
+            <div class="card-accent" aria-hidden="true"></div>
+            {% if track.image %}
+              <a class="card-media" href="{{ track_href }}">
+                <img src="{{ track.image | relative_url }}" alt="{{ track.title }}" loading="lazy" />
+              </a>
+            {% endif %}
+            <div class="card-body">
+              {% if track.year or track.duration or track.album %}
+                <p class="card-meta">
+                  {% assign has_meta = false %}
+                  {% if track.year %}<span>{{ track.year }}</span>{% assign has_meta = true %}{% endif %}
+                  {% if track.album %}{% if has_meta %}<span aria-hidden="true">·</span>{% endif %}<span>{{ track.album }}</span>{% assign has_meta = true %}{% endif %}
+                  {% if track.duration %}{% if has_meta %}<span aria-hidden="true">·</span>{% endif %}<span>{{ track.duration }}</span>{% endif %}
+                </p>
+              {% endif %}
+              <h3 class="card-title">
+                <a href="{{ track_href }}">{{ track.title }}</a>
+              </h3>
+              {% if track.summary %}
+                <p class="card-summary">{{ track.summary }}</p>
+              {% endif %}
+              {% if track.tags and track.tags.size > 0 %}
+                <ul class="tag-list" aria-label="Tags">
+                  {% for tag in track.tags %}
+                    <li class="tag">{{ tag }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+            <div class="card-footer">
+              <a class="card-link" href="{{ track_href }}">Play in Jukebox &rarr;</a>
+              {% if track.link %}
+                <a class="card-ext-link" href="{{ track.link }}" target="_blank" rel="noopener noreferrer">
+                  {{ track.link_label | default: "Listen" }} &#8599;
+                </a>
+              {% endif %}
+            </div>
+          </article>
         {% endfor %}
       </div>
     {% else %}
