@@ -2,29 +2,31 @@
 layout: default
 ---
 <section class="hero">
-  <div class="container">
-    <h1 class="hero-title">{{ page.headline | default: site.title }}</h1>
-    {% if page.tagline %}
-      <p class="hero-tagline">{{ page.tagline }}</p>
-    {% endif %}
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <h1 class="hero-title">{{ page.headline | default: site.title }}</h1>
+      {% if page.tagline %}
+        <p class="hero-tagline">{{ page.tagline }}</p>
+      {% endif %}
 
-    {% assign stripped_content = content | strip %}
-    {% if stripped_content != "" %}
-      <div class="hero-intro prose">
-        {{ content }}
-      </div>
-    {% endif %}
-
-    <div class="hero-actions" aria-label="Portfolio sections">
-      <a class="btn btn-primary" data-section="engineering" href="{{ '/engineering/' | relative_url }}">Engineering</a>
-      <a class="btn btn-secondary" data-section="games" href="{{ '/games/' | relative_url }}">
-        <span class="btn-dot" aria-hidden="true"></span>Games
-      </a>
-      <a class="btn btn-secondary" data-section="music" href="{{ '/music/' | relative_url }}">
-        <span class="btn-dot" aria-hidden="true"></span>Music
-      </a>
-      <a class="btn btn-ghost" href="{{ '/about/' | relative_url }}">About Me &rarr;</a>
+      {% assign stripped_content = content | strip %}
+      {% if stripped_content != "" %}
+        <div class="hero-intro prose">
+          {{ content }}
+        </div>
+      {% endif %}
     </div>
+
+    {% if page.portrait %}
+      <figure class="hero-portrait">
+        <img
+          src="{{ page.portrait | relative_url }}"
+          alt="{{ page.portrait_alt | default: site.title }}"
+          width="210"
+          height="210"
+        />
+      </figure>
+    {% endif %}
   </div>
 </section>
 
