@@ -207,7 +207,6 @@
     window.PortfolioJukebox = engine;
 
     var els = {
-      status: document.getElementById("jb-status"),
       artBox: root.querySelector(".jukebox-art"),
       cover: document.getElementById("jb-cover"),
       vinyl: document.getElementById("jb-vinyl"),
@@ -334,18 +333,9 @@
       root.classList.toggle("is-playing", engine.isPlaying);
       els.play.textContent = engine.isPlaying ? "Pause" : "Play";
 
-      if (!hasAudio) {
-        els.status.textContent = "NO AUDIO";
-      } else if (reason === "error") {
-        els.status.textContent = "UNAVAILABLE";
+      if (hasAudio && reason === "error") {
         els.notice.textContent = "Could not load audio file (" + track.audio + ").";
         els.notice.hidden = false;
-      } else if (engine.isPlaying) {
-        els.status.textContent = "PLAYING " + track.slot;
-      } else if (engine.audio.currentTime > 0) {
-        els.status.textContent = "PAUSED";
-      } else {
-        els.status.textContent = "READY";
       }
     }
 
