@@ -33,8 +33,9 @@
   # audio: /assets/audio/late-night-sketch.mp3
   # Optional cover art in assets/images/:
   # image: /assets/images/late-night-sketch.jpg
-  link: "https://github.com/chrisMNewman"
-  link_label: "Listen"
+  # Optional external link (e.g. Bandcamp, YouTube, SoundCloud):
+  # link: "https://..."
+  # link_label: "Bandcamp"
   notes: >
     Starter track entry in _data/tracks.yml. Drop your .mp3 or .ogg file into
     assets/audio/ and set the `audio:` field above to play it directly in the
@@ -51,8 +52,8 @@
     - Synth
   # audio: /assets/audio/overworld-loop.mp3
   # image: /assets/images/overworld-loop.jpg
-  link: "https://github.com/chrisMNewman"
-  link_label: "Listen"
+  # link: "https://..."
+  # link_label: "Bandcamp"
   notes: >
     Second starter slot in _data/tracks.yml. Replace or duplicate these entries to
     build out your jukebox tracklist.

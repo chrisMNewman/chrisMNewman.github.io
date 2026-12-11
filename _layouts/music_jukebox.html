@@ -27,7 +27,21 @@ layout: default
     <section id="jukebox" class="jukebox" aria-label="Music Jukebox">
       <div class="jukebox-top-bar">
         <span class="jb-cabinet-label">JUKEBOX</span>
-        <span id="jb-status" class="jb-status" aria-live="polite">READY</span>
+        <div class="jb-top-actions">
+          <button
+            id="jb-lounge-toggle"
+            class="jb-lounge-btn"
+            type="button"
+            aria-pressed="false"
+            title="Dim the page into a calm focused listening atmosphere"
+          >Lounge Mode</button>
+          <span id="jb-status" class="jb-status" aria-live="polite">READY</span>
+        </div>
+      </div>
+
+      <div class="jb-lounge-bar">
+        <span class="jb-lounge-indicator">LOUNGE MODE</span>
+        <button id="jb-lounge-exit" class="jb-lounge-exit" type="button">Exit Lounge Mode</button>
       </div>
 
       <div class="jukebox-deck">
@@ -143,16 +157,8 @@ layout: default
       <div class="jukebox-notes">
         <div class="jb-notes-body">
           <h3 class="jb-notes-heading">Liner Notes</h3>
-          <p id="jb-notes" class="jb-notes-text">{{ first_track.notes | default: "Select any track above to view notes and listen." }}</p>
+          <p id="jb-notes" class="jb-notes-text">{{ first_track.notes | default: "Select any track above to view notes." }}</p>
         </div>
-        <a
-          id="jb-ext-link"
-          class="btn btn-secondary jb-ext-link"
-          href="{{ first_track.link | default: '#' }}"
-          target="_blank"
-          rel="noopener noreferrer"
-          {% unless first_track.link %}hidden{% endunless %}
-        >{{ first_track.link_label | default: "Listen" }} &#8599;</a>
       </div>
     </section>
 

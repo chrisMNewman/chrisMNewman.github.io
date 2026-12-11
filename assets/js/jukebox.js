@@ -228,8 +228,30 @@
       volume: document.getElementById("jb-volume"),
       notice: document.getElementById("jb-notice"),
       notes: document.getElementById("jb-notes"),
-      extLink: document.getElementById("jb-ext-link"),
+      loungeToggle: document.getElementById("jb-lounge-toggle"),
+      loungeExit: document.getElementById("jb-lounge-exit"),
       slots: root.querySelectorAll(".jb-slot")
+    };
+
+    var loungeHost = root.closest("#site-root") || document.body;
+
+    function setLoungeMode(enabled, moveFocus) {
+      var active = Boolean(enabled);
+      loungeHost.classList.toggle("lounge-mode", active);
+      if (els.loungeToggle) {
+        els.loungeToggle.setAttribute("aria-pressed", String(active));
+      }
+      if (moveFocus) {
+        if (active && els.loungeExit) {
+          els.loungeExit.focus();
+        } else if (!active && els.loungeToggle) {
+          els.loungeToggle.focus();
+        }
+      }
+    }
+
+    window.PortfolioJukeboxExitLounge = function () {
+      setLoungeMode(false, false);
     };
 
     function renderTrackDetails() {
@@ -280,14 +302,6 @@
       els.notes.textContent =
         (track.notes && track.notes.trim()) ||
         "No liner notes added for this track yet.";
-
-      if (track.link) {
-        els.extLink.href = track.link;
-        els.extLink.innerHTML = (track.link_label || "Listen") + " &#8599;";
-        els.extLink.hidden = false;
-      } else {
-        els.extLink.hidden = true;
-      }
 
       var hasAudio = Boolean(track.audio);
       els.play.disabled = !hasAudio;
@@ -430,6 +444,25 @@
 
     els.volume.addEventListener("input", function () {
       engine.setVolume(this.value);
+    });
+
+    if (els.loungeToggle) {
+      els.loungeToggle.addEventListener("click", function () {
+        var isActive = loungeHost.classList.contains("lounge-mode");
+        setLoungeMode(!isActive, true);
+      });
+    }
+
+    if (els.loungeExit) {
+      els.loungeExit.addEventListener("click", function () {
+        setLoungeMode(false, true);
+      });
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && loungeHost.classList.contains("lounge-mode")) {
+        setLoungeMode(false, true);
+      }
     });
 
     function syncFromHash() {
