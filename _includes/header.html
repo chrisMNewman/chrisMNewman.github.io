@@ -1,21 +1,38 @@
 <header class="site-header">
   <div class="container header-inner">
-    <a class="site-brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <a class="site-brand" href="{{ '/' | relative_url }}">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>{{ site.title }}</span>
+    </a>
 
-    <nav class="site-nav" aria-label="Main navigation">
-      {% for item in site.navigation %}
-        {% assign is_active = false %}
-        {% if page.url == item.url %}
-          {% assign is_active = true %}
-        {% elsif item.url != '/' and page.url contains item.url %}
-          {% assign is_active = true %}
-        {% endif %}
-        <a
-          href="{{ item.url | relative_url }}"
-          class="nav-link{% if is_active %} nav-link--active{% endif %}"
-          {% if is_active %}aria-current="page"{% endif %}
-        >{{ item.title }}</a>
-      {% endfor %}
-    </nav>
+    <div class="header-controls">
+      <nav class="site-nav" aria-label="Main navigation">
+        {% for item in site.navigation %}
+          {% assign is_active = false %}
+          {% if page.url == item.url %}
+            {% assign is_active = true %}
+          {% elsif item.url != '/' and page.url contains item.url %}
+            {% assign is_active = true %}
+          {% endif %}
+          <a
+            href="{{ item.url | relative_url }}"
+            class="nav-link{% if is_active %} nav-link--active{% endif %}"
+            data-section="{{ item.title | downcase }}"
+            {% if is_active %}aria-current="page"{% endif %}
+          >{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        aria-pressed="false"
+        aria-label="Switch to light mode"
+      >
+        <span class="theme-toggle-icon" aria-hidden="true">&#9728;</span>
+        <span>Light</span>
+      </button>
+    </div>
   </div>
 </header>

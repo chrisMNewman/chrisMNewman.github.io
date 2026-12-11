@@ -1,9 +1,12 @@
 ---
 layout: default
 ---
-<div class="container page-container">
+<div class="container page-container" data-section="{{ page.collection_name | downcase }}">
   <header class="page-header">
-    <h1>{{ page.title }}</h1>
+    <div class="page-heading">
+      <span class="section-dot section-dot--lg" aria-hidden="true"></span>
+      <h1>{{ page.title }}</h1>
+    </div>
     {% if page.subtitle %}
       <p class="page-subtitle">{{ page.subtitle }}</p>
     {% endif %}
@@ -20,7 +23,7 @@ layout: default
   {% if items.size > 0 %}
     <div class="card-grid">
       {% for entry in items %}
-        {% include item_card.html item=entry %}
+        {% include item_card.html item=entry section=page.collection_name %}
       {% endfor %}
     </div>
   {% else %}
