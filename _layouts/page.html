@@ -1,10 +1,14 @@
 ---
 layout: default
 ---
-<div class="container page-container">
+{% assign page_section = "about" %}
+<div class="container page-container" data-section="{{ page_section }}">
   <article class="page-article">
     <header class="page-header">
-      <h1>{{ page.title }}</h1>
+      <div class="page-heading">
+        <span class="section-dot section-dot--lg" aria-hidden="true"></span>
+        <h1>{{ page.title }}</h1>
+      </div>
       {% if page.subtitle %}
         <p class="page-subtitle">{{ page.subtitle }}</p>
       {% endif %}

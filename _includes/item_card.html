@@ -1,5 +1,8 @@
 {% assign item = include.item %}
-<article class="card">
+{% assign card_section = include.section | default: item.section_title | default: "engineering" | downcase %}
+<article class="card" data-section="{{ card_section }}">
+  <div class="card-accent" aria-hidden="true"></div>
+
   {% if item.image %}
     <a class="card-media" href="{{ item.url | relative_url }}">
       <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item.title }}" loading="lazy" />

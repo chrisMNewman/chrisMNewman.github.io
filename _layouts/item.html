@@ -1,7 +1,8 @@
 ---
 layout: default
 ---
-<div class="container page-container">
+{% assign item_section = page.section_title | default: "engineering" | downcase %}
+<div class="container page-container" data-section="{{ item_section }}">
   <article class="item-article">
     {% if page.section_url and page.section_title %}
       <nav class="breadcrumb" aria-label="Section back link">
@@ -20,7 +21,10 @@ layout: default
         </p>
       {% endif %}
 
-      <h1>{{ page.title }}</h1>
+      <div class="page-heading">
+        <span class="section-dot section-dot--lg" aria-hidden="true"></span>
+        <h1>{{ page.title }}</h1>
+      </div>
 
       {% if page.summary %}
         <p class="item-summary">{{ page.summary }}</p>
