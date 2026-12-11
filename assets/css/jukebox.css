@@ -512,7 +512,6 @@
   margin: 0;
   font-size: 0.94rem;
   color: var(--ink-muted);
-  max-width: var(--prose-width);
 }
 
 /* ==========================================================================
