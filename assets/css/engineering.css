@@ -1,0 +1,538 @@
+/* ==========================================================================
+   Engineering Digital Resume & Clickable Projects List
+   Inherits Dark (Matte Charcoal Pop) and Light (Lavender Fog) tokens.
+   ========================================================================== */
+
+/* Header Bar & PDF Action */
+.eng-header-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 1.75rem;
+}
+
+.eng-header-copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.eng-header-actions {
+  flex: 0 0 auto;
+  padding-top: 0.25rem;
+}
+
+.eng-pdf-btn {
+  white-space: nowrap;
+}
+
+.eng-pdf-btn--disabled {
+  background-color: var(--bg-subtle);
+  color: var(--ink-muted);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.eng-pdf-btn--disabled:hover {
+  transform: none;
+  opacity: 1;
+}
+
+/* Section Jump Navigation */
+.eng-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+}
+
+.eng-jump-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  background-color: var(--surface);
+  border: var(--border-w) solid var(--border);
+  border-radius: 4px;
+  box-shadow: var(--shadow-btn);
+  transition: transform var(--transition), color var(--transition), background-color var(--transition);
+}
+
+.eng-jump-link:hover {
+  transform: translateY(-1px);
+  color: var(--section-accent);
+  background-color: var(--surface-hover);
+  opacity: 1;
+}
+
+/* Shared Section Spacing & Headers */
+.eng-section {
+  margin-top: 2.75rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.eng-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.eng-section-count {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-subtle);
+}
+
+/* Summary Card */
+.eng-summary-card {
+  background-color: var(--surface);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.eng-summary-body {
+  padding: 1.35rem 1.5rem 1.45rem;
+}
+
+.eng-summary-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1.25rem;
+  margin-bottom: 0.85rem;
+}
+
+.eng-summary-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-subtle);
+}
+
+.eng-profile-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.eng-profile-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  background-color: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.eng-profile-link:hover {
+  color: var(--section-accent);
+  border-color: var(--section-accent);
+  background-color: var(--surface-hover);
+  opacity: 1;
+}
+
+.eng-summary-text {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+/* Experience Timeline */
+.eng-timeline {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 2rem;
+}
+
+.eng-timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1.1rem;
+  bottom: 1.1rem;
+  width: 2px;
+  background-color: var(--border-subtle);
+}
+
+.eng-timeline-item {
+  position: relative;
+}
+
+.eng-timeline-item + .eng-timeline-item {
+  margin-top: 1.35rem;
+}
+
+.eng-timeline-marker {
+  position: absolute;
+  left: -2rem;
+  top: 1.15rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background-color: var(--section-accent);
+  border: var(--border-w) solid var(--border);
+}
+
+.eng-exp-card {
+  background-color: var(--surface);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 1.35rem 1.5rem;
+}
+
+.eng-exp-company-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.eng-exp-company-title {
+  font-size: 1.25rem;
+}
+
+.eng-exp-location {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-subtle);
+}
+
+.eng-role-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.eng-role-item {
+  padding-top: 1rem;
+}
+
+.eng-role-item + .eng-role-item {
+  margin-top: 1rem;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.eng-role-title {
+  font-size: 1.06rem;
+  font-weight: 700;
+}
+
+.eng-exp-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.eng-exp-title {
+  font-size: 1.2rem;
+}
+
+.eng-exp-period {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-subtle);
+  white-space: nowrap;
+}
+
+.eng-exp-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.3rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.eng-exp-summary {
+  margin: 0.7rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+}
+
+.eng-highlights {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.eng-highlights li + li {
+  margin-top: 0.35rem;
+}
+
+/* Skills & Education Grids */
+.eng-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 1.25rem;
+}
+
+.eng-skill-card,
+.eng-edu-card {
+  background-color: var(--surface);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem 1.35rem;
+}
+
+.eng-skill-category {
+  font-size: 1.1rem;
+}
+
+.eng-skill-card .tag-list {
+  margin-top: 0.85rem;
+}
+
+.eng-edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 1.25rem;
+}
+
+.eng-edu-title {
+  font-size: 1.15rem;
+}
+
+.eng-edu-inst {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.eng-edu-notes {
+  margin: 0.65rem 0 0;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+/* Full-Width Clickable Engineering Projects List */
+.eng-project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.eng-project-row {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  align-items: stretch;
+  text-decoration: none;
+  color: inherit;
+  background-color: var(--surface);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.eng-project-row:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  background-color: var(--surface-hover);
+  opacity: 1;
+}
+
+.eng-project-row:hover .eng-project-title,
+.eng-project-row:hover .eng-project-cta {
+  color: var(--section-accent);
+}
+
+.eng-project-accent {
+  display: block;
+  background-color: var(--section-accent);
+  border-right: var(--border-w) solid var(--border);
+}
+
+.eng-project-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.25rem 1.4rem;
+}
+
+.eng-project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-subtle);
+}
+
+.eng-project-title {
+  font-size: 1.28rem;
+  color: var(--ink);
+  transition: color var(--transition);
+}
+
+.eng-project-summary {
+  margin: 0.45rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+}
+
+.eng-project-body .tag-list {
+  margin-top: 0.85rem;
+}
+
+.eng-project-cta {
+  display: flex;
+  align-items: center;
+  padding: 1.25rem 1.5rem 1.25rem 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--section-accent);
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+/* ==========================================================================
+   Responsive Mobile Adjustments
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .eng-header-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .eng-header-copy {
+    flex: none;
+    width: 100%;
+  }
+
+  .eng-header-actions {
+    padding-top: 0;
+  }
+
+  .eng-timeline {
+    padding-left: 0;
+  }
+
+  .eng-timeline::before,
+  .eng-timeline-marker {
+    display: none;
+  }
+
+  .eng-summary-body,
+  .eng-exp-card,
+  .eng-skill-card,
+  .eng-edu-card {
+    padding: 1.15rem 1.2rem;
+  }
+
+  .eng-project-row {
+    grid-template-columns: 6px minmax(0, 1fr);
+  }
+
+  .eng-project-body {
+    padding: 1.15rem 1.15rem 0.75rem;
+  }
+
+  .eng-project-cta {
+    grid-column: 2;
+    padding: 0 1.15rem 1.15rem;
+  }
+}
+
+/* ==========================================================================
+   Print Stylesheet (Clean Browser Print Fallback)
+   ========================================================================== */
+
+@media print {
+  .site-header,
+  .site-footer,
+  .eng-header-actions,
+  .eng-jump-nav,
+  .skip-link {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .page-container {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .eng-summary-card,
+  .eng-exp-card,
+  .eng-skill-card,
+  .eng-edu-card,
+  .eng-project-row {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .eng-timeline {
+    padding-left: 0;
+  }
+
+  .eng-timeline::before,
+  .eng-timeline-marker {
+    display: none;
+  }
+
+  .eng-exp-period,
+  .eng-summary-meta,
+  .eng-exp-sub,
+  .eng-edu-inst,
+  .eng-edu-notes,
+  .eng-project-summary {
+    color: #333333 !important;
+  }
+
+  .eng-project-cta {
+    display: none;
+  }
+}

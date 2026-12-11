@@ -1,0 +1,346 @@
+---
+layout: default
+---
+{% assign resume = site.data.resume %}
+{% assign projects = site.engineering | sort: "date" | reverse %}
+<div class="container page-container" data-section="engineering">
+  <header class="page-header eng-header">
+    <div class="eng-header-main">
+      <div class="eng-header-copy">
+        <div class="page-heading">
+          <span class="section-dot section-dot--lg" aria-hidden="true"></span>
+          <h1>{{ page.title }}</h1>
+        </div>
+        {% if page.subtitle %}
+          <p class="page-subtitle">{{ page.subtitle }}</p>
+        {% endif %}
+      </div>
+
+      <div class="eng-header-actions">
+        {% if resume.pdf and resume.pdf != "" %}
+          {% if resume.pdf contains "://" %}
+            {% assign pdf_href = resume.pdf %}
+          {% else %}
+            {% assign pdf_href = resume.pdf | relative_url %}
+          {% endif %}
+          <a
+            class="btn btn-primary eng-pdf-btn"
+            href="{{ pdf_href }}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >View Resume (PDF) &#8599;</a>
+        {% else %}
+          <button
+            class="btn eng-pdf-btn eng-pdf-btn--disabled"
+            type="button"
+            disabled
+            aria-disabled="true"
+            title="Resume PDF will be added soon"
+          >Resume PDF Coming Soon</button>
+        {% endif %}
+      </div>
+    </div>
+
+    <nav class="eng-jump-nav" aria-label="Engineering page sections">
+      {% if resume.summary or resume.headline %}
+        <a class="eng-jump-link" href="#summary">Summary</a>
+      {% endif %}
+      {% if resume.experience and resume.experience.size > 0 %}
+        <a class="eng-jump-link" href="#experience">Experience</a>
+      {% endif %}
+      {% if resume.skills and resume.skills.size > 0 %}
+        <a class="eng-jump-link" href="#skills">Skills</a>
+      {% endif %}
+      {% if resume.education and resume.education.size > 0 %}
+        <a class="eng-jump-link" href="#education">Education</a>
+      {% elsif resume.certifications and resume.certifications.size > 0 %}
+        <a class="eng-jump-link" href="#education">Certifications</a>
+      {% endif %}
+      <a class="eng-jump-link" href="#projects">Projects</a>
+    </nav>
+  </header>
+
+  {% assign stripped_content = content | strip %}
+  {% if stripped_content != "" %}
+    <div class="collection-intro prose">
+      {{ content }}
+    </div>
+  {% endif %}
+
+  {% if resume.summary or resume.headline %}
+    <section id="summary" class="eng-section" aria-labelledby="heading-summary">
+      <div class="eng-section-header">
+        <div class="section-heading">
+          <span class="section-dot" aria-hidden="true"></span>
+          <h2 id="heading-summary">Summary</h2>
+        </div>
+      </div>
+
+      <div class="eng-summary-card">
+        <div class="card-accent" aria-hidden="true"></div>
+        <div class="eng-summary-body">
+          {% if resume.headline or resume.location or resume.profiles %}
+            <div class="eng-summary-top">
+              {% if resume.headline or resume.location %}
+                <p class="eng-summary-meta">
+                  {% assign has_loc_meta = false %}
+                  {% if resume.headline and resume.headline != "" %}<span>{{ resume.headline }}</span>{% assign has_loc_meta = true %}{% endif %}
+                  {% if resume.location and resume.location != "" %}{% if has_loc_meta %}<span aria-hidden="true">·</span>{% endif %}<span>{{ resume.location }}</span>{% endif %}
+                </p>
+              {% endif %}
+
+              {% if resume.profiles and resume.profiles.size > 0 %}
+                <ul class="eng-profile-list" aria-label="Engineering profiles">
+                  {% for profile in resume.profiles %}
+                    {% if profile.url and profile.url != "" %}
+                      <li>
+                        <a
+                          class="eng-profile-link"
+                          href="{{ profile.url }}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >{{ profile.label }} &#8599;</a>
+                      </li>
+                    {% endif %}
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+          {% endif %}
+
+          {% if resume.summary and resume.summary != "" %}
+            <p class="eng-summary-text">{{ resume.summary }}</p>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  {% if resume.experience and resume.experience.size > 0 %}
+    <section id="experience" class="eng-section" aria-labelledby="heading-experience">
+      <div class="eng-section-header">
+        <div class="section-heading">
+          <span class="section-dot" aria-hidden="true"></span>
+          <h2 id="heading-experience">Experience</h2>
+        </div>
+      </div>
+
+      <ol class="eng-timeline">
+        {% for entry in resume.experience %}
+          <li class="eng-timeline-item">
+            <span class="eng-timeline-marker" aria-hidden="true"></span>
+            <article class="eng-exp-card">
+              {% if entry.roles and entry.roles.size > 0 %}
+                <div class="eng-exp-company-head">
+                  <h3 class="eng-exp-company-title">{{ entry.company }}</h3>
+                  {% if entry.location and entry.location != "" %}
+                    <span class="eng-exp-location">{{ entry.location }}</span>
+                  {% endif %}
+                </div>
+
+                <div class="eng-role-list">
+                  {% for sub in entry.roles %}
+                    <div class="eng-role-item">
+                      <div class="eng-exp-top">
+                        <h4 class="eng-role-title">{{ sub.role }}</h4>
+                        {% if sub.period and sub.period != "" %}
+                          <span class="eng-exp-period">{{ sub.period }}</span>
+                        {% endif %}
+                      </div>
+                      {% if sub.summary and sub.summary != "" %}
+                        <p class="eng-exp-summary">{{ sub.summary }}</p>
+                      {% endif %}
+                      {% if sub.highlights and sub.highlights.size > 0 %}
+                        <ul class="eng-highlights">
+                          {% for bullet in sub.highlights %}
+                            <li>{{ bullet }}</li>
+                          {% endfor %}
+                        </ul>
+                      {% endif %}
+                      {% if sub.tags and sub.tags.size > 0 %}
+                        <ul class="tag-list" aria-label="Role skills">
+                          {% for tag in sub.tags %}
+                            <li class="tag">{{ tag }}</li>
+                          {% endfor %}
+                        </ul>
+                      {% endif %}
+                    </div>
+                  {% endfor %}
+                </div>
+              {% else %}
+                <div class="eng-exp-top">
+                  <h3 class="eng-exp-title">{{ entry.role }}</h3>
+                  {% if entry.period and entry.period != "" %}
+                    <span class="eng-exp-period">{{ entry.period }}</span>
+                  {% endif %}
+                </div>
+
+                {% if entry.company or entry.location %}
+                  <p class="eng-exp-sub">
+                    {% assign has_sub = false %}
+                    {% if entry.company and entry.company != "" %}<span>{{ entry.company }}</span>{% assign has_sub = true %}{% endif %}
+                    {% if entry.location and entry.location != "" %}{% if has_sub %}<span aria-hidden="true">·</span>{% endif %}<span>{{ entry.location }}</span>{% endif %}
+                  </p>
+                {% endif %}
+
+                {% if entry.summary and entry.summary != "" %}
+                  <p class="eng-exp-summary">{{ entry.summary }}</p>
+                {% endif %}
+
+                {% if entry.highlights and entry.highlights.size > 0 %}
+                  <ul class="eng-highlights">
+                    {% for bullet in entry.highlights %}
+                      <li>{{ bullet }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+
+                {% if entry.tags and entry.tags.size > 0 %}
+                  <ul class="tag-list" aria-label="Role skills">
+                    {% for tag in entry.tags %}
+                      <li class="tag">{{ tag }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              {% endif %}
+            </article>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+
+  {% if resume.skills and resume.skills.size > 0 %}
+    <section id="skills" class="eng-section" aria-labelledby="heading-skills">
+      <div class="eng-section-header">
+        <div class="section-heading">
+          <span class="section-dot" aria-hidden="true"></span>
+          <h2 id="heading-skills">Skills &amp; Qualifications</h2>
+        </div>
+      </div>
+
+      <div class="eng-skills-grid">
+        {% for group in resume.skills %}
+          <article class="eng-skill-card">
+            <h3 class="eng-skill-category">{{ group.category }}</h3>
+            {% if group.items and group.items.size > 0 %}
+              <ul class="tag-list" aria-label="{{ group.category }}">
+                {% for skill in group.items %}
+                  <li class="tag">{{ skill }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% assign has_edu = false %}
+  {% assign has_certs = false %}
+  {% if resume.education and resume.education.size > 0 %}{% assign has_edu = true %}{% endif %}
+  {% if resume.certifications and resume.certifications.size > 0 %}{% assign has_certs = true %}{% endif %}
+
+  {% if has_edu or has_certs %}
+    <section id="education" class="eng-section" aria-labelledby="heading-education">
+      <div class="eng-section-header">
+        <div class="section-heading">
+          <span class="section-dot" aria-hidden="true"></span>
+          <h2 id="heading-education">
+            {% if has_edu and has_certs %}
+              Education &amp; Certifications
+            {% elsif has_edu %}
+              Education
+            {% else %}
+              Certifications
+            {% endif %}
+          </h2>
+        </div>
+      </div>
+
+      <div class="eng-edu-grid">
+        {% if has_edu %}
+          {% for edu in resume.education %}
+            <article class="eng-edu-card">
+              <div class="eng-exp-top">
+                <h3 class="eng-edu-title">{{ edu.degree }}</h3>
+                {% if edu.period and edu.period != "" %}
+                  <span class="eng-exp-period">{{ edu.period }}</span>
+                {% endif %}
+              </div>
+              {% if edu.institution and edu.institution != "" %}
+                <p class="eng-edu-inst">{{ edu.institution }}</p>
+              {% endif %}
+              {% if edu.notes and edu.notes != "" %}
+                <p class="eng-edu-notes">{{ edu.notes }}</p>
+              {% endif %}
+            </article>
+          {% endfor %}
+        {% endif %}
+
+        {% if has_certs %}
+          {% for cert in resume.certifications %}
+            <article class="eng-edu-card">
+              <div class="eng-exp-top">
+                <h3 class="eng-edu-title">{{ cert.name }}</h3>
+                {% if cert.year %}
+                  <span class="eng-exp-period">{{ cert.year }}</span>
+                {% endif %}
+              </div>
+              {% if cert.issuer and cert.issuer != "" %}
+                <p class="eng-edu-inst">{{ cert.issuer }}</p>
+              {% endif %}
+            </article>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </section>
+  {% endif %}
+
+  <section id="projects" class="eng-section" aria-labelledby="heading-projects">
+    <div class="eng-section-header">
+      <div class="section-heading">
+        <span class="section-dot" aria-hidden="true"></span>
+        <h2 id="heading-projects">Engineering Projects</h2>
+      </div>
+      {% if projects.size > 0 %}
+        <span class="eng-section-count">{{ projects.size }} {% if projects.size == 1 %}project{% else %}projects{% endif %}</span>
+      {% endif %}
+    </div>
+
+    {% if projects.size > 0 %}
+      <div class="eng-project-list">
+        {% for entry in projects %}
+          <a class="eng-project-row" href="{{ entry.url | relative_url }}">
+            <span class="eng-project-accent" aria-hidden="true"></span>
+            <span class="eng-project-body">
+              {% if entry.year or entry.role %}
+                <span class="eng-project-meta">
+                  {% assign has_pmeta = false %}
+                  {% if entry.year %}<span>{{ entry.year }}</span>{% assign has_pmeta = true %}{% endif %}
+                  {% if entry.role %}{% if has_pmeta %}<span aria-hidden="true">·</span>{% endif %}<span>{{ entry.role }}</span>{% endif %}
+                </span>
+              {% endif %}
+              <h3 class="eng-project-title">{{ entry.title }}</h3>
+              {% if entry.summary %}
+                <p class="eng-project-summary">{{ entry.summary }}</p>
+              {% endif %}
+              {% if entry.tags and entry.tags.size > 0 %}
+                <ul class="tag-list" aria-label="Project tags">
+                  {% for tag in entry.tags %}
+                    <li class="tag">{{ tag }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </span>
+            <span class="eng-project-cta" aria-hidden="true">Read write-up &rarr;</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-state">
+        No projects published here yet. Add a Markdown file to <code>_engineering/</code> to populate this list.
+      </p>
+    {% endif %}
+  </section>
+</div>

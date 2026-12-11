@@ -1,10 +1,9 @@
 ---
-layout: collection_page
+layout: engineering_resume
 title: Engineering
-subtitle: "Software projects, architecture write-ups, and technical work."
+subtitle: "Qualifications, career experience, and selected engineering projects."
 permalink: /engineering/
-collection_name: engineering
+extra_css: /assets/css/engineering.css
+# Edit resume qualifications in _data/resume.yml.
+# Add engineering project write-ups as .md files in _engineering/.
 ---
-
-<!-- Edit this intro here; add new items by creating .md files in _engineering/. -->
-Highlights from my software engineering work, system designs, and technical experiments.

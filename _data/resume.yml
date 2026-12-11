@@ -1,0 +1,84 @@
+# ==============================================================================
+# Engineering Digital Resume Data
+# ------------------------------------------------------------------------------
+# Edit this file to populate /engineering/.
+# Drop your PDF resume at assets/files/resume.pdf and uncomment `pdf:` below
+# to activate the "View Resume (PDF)" button in the page header.
+# Any omitted or empty section is automatically hidden.
+# ==============================================================================
+
+# pdf: /assets/files/resume.pdf
+
+headline: "Software Engineer"
+location: "" # Optional (e.g. "Seattle, WA")
+
+# Profile links displayed cleanly in the Summary card (no raw email exposed):
+profiles:
+  - label: "GitHub"
+    url: "https://github.com/chrisMNewman"
+  # - label: "LinkedIn"
+  #   url: "https://www.linkedin.com/in/your-handle"
+
+summary: >
+  Editable career summary in _data/resume.yml. Summarize your software engineering
+  focus, core technical strengths, and the systems or products you enjoy building.
+
+# Experience supports either:
+#   - A single role (`role`, `period`, `summary`, `highlights`, `tags`), OR
+#   - Multiple promotions/roles under one company via `roles:` (see second sample).
+experience:
+  - company: "Sample Company"
+    location: "Remote"
+    role: "Senior Software Engineer (Sample)"
+    period: "2023 – Present"
+    summary: "Brief 1-sentence overview of scope, systems owned, and technical direction."
+    highlights:
+      - "Replace these starter bullets with key engineering accomplishments and measurable impact."
+      - "Highlight architecture decisions, reliability improvements, performance gains, or leadership."
+    tags:
+      - Architecture
+      - Systems
+
+  - company: "Previous Company (Multi-Role Sample)"
+    location: "Location"
+    roles:
+      - role: "Software Engineer II (Sample)"
+        period: "2021 – 2023"
+        highlights:
+          - "Demonstrates how multiple roles or promotions under a single company group cleanly on the timeline."
+        tags:
+          - Backend
+          - APIs
+      - role: "Software Engineer I (Sample)"
+        period: "2019 – 2021"
+        highlights:
+          - "Built core features, automated testing, and developer tooling across services."
+
+skills:
+  - category: "Languages"
+    items:
+      - Python
+      - TypeScript
+      - C++
+  - category: "Systems & Backend"
+    items:
+      - Distributed Systems
+      - API Design
+      - Databases
+  - category: "Tools & Practices"
+    items:
+      - Linux
+      - Git
+      - CI/CD
+
+education:
+  - degree: "B.S. in Computer Science (Sample)"
+    institution: "University Name"
+    period: "Year"
+    notes: "Optional focus area, coursework, or honors."
+
+# Optional certifications or awards (uncomment to display):
+# certifications:
+#   - name: "Certification Name"
+#     issuer: "Issuing Organization"
+#     year: 2025
