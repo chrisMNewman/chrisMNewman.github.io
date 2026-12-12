@@ -1,7 +1,6 @@
 ---
 layout: engineering_resume
 title: Engineering
-subtitle: "Qualifications, career experience, and selected engineering projects."
 permalink: /engineering/
 extra_css: /assets/css/engineering.css
 # Edit resume qualifications in _data/resume.yml.
