@@ -1,0 +1,144 @@
+# ==============================================================================
+# Engineering Digital Resume Data
+# ------------------------------------------------------------------------------
+# Edit this file to update the qualifications shown on /engineering/.
+# Any omitted or empty section is automatically hidden.
+# ==============================================================================
+
+pdf: /assets/files/Chris_Newman_Resume.pdf
+
+headline: "Software Engineer"
+location: "Wilsonville, OR"
+
+profiles:
+  - label: "GitHub"
+    url: "https://github.com/chrisMNewman"
+  - label: "LinkedIn"
+    url: "https://www.linkedin.com/in/chrisnewman1234/"
+
+summary: >
+  Software Engineer experienced in developing and maintaining full-stack enterprise
+  systems using Java, Spring Boot microservices, REST APIs, React, and relational
+  databases. Led large-scale application feature projects and collaborated with
+  product and UX teams to translate requirements into technical solutions. Automated
+  Oracle CRM and Java microservice release operations, reducing deployment
+  preparation time by 90%, and resolved a production SQL issue affecting the largest
+  customer.
+
+experience:
+  - company: "Jama Software"
+    logo: /assets/images/companies/jama.png
+    role: "Software Engineer"
+    period: "Jan 2022 – Nov 2026"
+    highlights:
+      - "Applied agentic workflows and spec-driven development to develop and maintain Java and Spring microservices and a React front end for a full-stack enterprise requirements management system."
+      - "Collaborated directly with product managers and UX/UI engineers to gather, refine, and translate business requirements into technical solutions."
+      - "Leveraged SQL optimization expertise to isolate the root cause of a production issue affecting the largest customer, resolving an issue that could not be reproduced locally and had eluded multiple engineers and architects."
+      - "Represented the development team in department-wide presentations, showcasing new application features and addressing technical questions from engineers and executive leadership."
+      - "Led and owned large-scale application feature projects, collaborating with management and technical leads to establish project goals, define scope, and coordinate delivery timelines."
+    tags:
+      - Java
+      - Spring Boot
+      - React
+      - SQL
+      - Microservices
+      - Agentic Workflows
+
+  - company: "Siemens EDA"
+    logo: /assets/images/companies/siemens.png
+    role: "Application Developer"
+    period: "Jul 2015 – Dec 2021"
+    highlights:
+      - "Developed and maintained Java microservices that integrated data between the support center hosted on AWS S3, accessed via the AWS API, and the internal agent-facing CRM backed by Oracle Database."
+      - "Worked directly with internal customers to gather and review requirements, and led multiple development projects for internal web applications and data integration services."
+      - "Developed an application that automated startup and shutdown of Oracle CRM and Java microservices during monthly product releases, reducing deployment preparation time by 90%."
+    tags:
+      - Java
+      - AWS S3
+      - Oracle Database
+      - Microservices
+
+  - company: "On Semiconductor"
+    logo: /assets/images/companies/onsemi.png
+    role: "Software Developer Intern"
+    period: "Jun 2014 – Dec 2014"
+    highlights:
+      - "Performed code analysis and wrote documentation for an ASP.NET MVC data management program, enabling the team to re-utilize an application that had previously been abandoned due to complexity."
+    tags:
+      - ASP.NET MVC
+      - C#
+
+  - company: "Intel"
+    logo: /assets/images/companies/intel.png
+    role: "Software Developer Intern"
+    period: "Apr 2013 – Sep 2013"
+    highlights:
+      - "Developed proof-of-concept JavaScript and C++ applications to monitor data between a network of multiple servers to retrieve and monitor statuses of co-processors in the network."
+    tags:
+      - JavaScript
+      - C++
+
+skills:
+  - category: "Languages"
+    items:
+      - Java
+      - JavaScript
+      - SQL
+      - Python (familiar)
+      - C# (familiar)
+      - C/C++ (familiar)
+  - category: "Frameworks"
+    items:
+      - React
+      - Spring Boot
+      - Node.js
+      - Ext JS
+      - Spring Security
+      - Hibernate / JPA
+      - Spring MVC
+  - category: "Databases"
+    items:
+      - MySQL
+      - PostgreSQL
+      - Relational Database Design
+      - ArangoDB (familiar)
+  - category: "Cloud & Tools"
+    items:
+      - Amazon Web Services (AWS)
+      - Git
+      - Docker
+      - Maven
+      - Gradle
+  - category: "Engineering"
+    items:
+      - Object-Oriented Design
+      - REST APIs
+      - gRPC
+      - Microservices
+      - System Architecture
+  - category: "Quality"
+    items:
+      - Unit Testing
+      - Integration Testing
+      - JUnit
+      - Mockito
+      - Jest
+      - Code Reviews (GitHub)
+  - category: "AI Development"
+    items:
+      - Agentic Workflows
+      - Spec-Driven Development
+      - Automated Test Generation
+
+education:
+  - degree: "Bachelor of Science, Computer Science"
+    institution: "Oregon State University"
+    period: "2015"
+
+certifications:
+  - name: "AWS Certified Cloud Practitioner"
+    issuer: "Amazon Web Services (AWS)"
+    year: 2024
+  - name: "Achieved the Rank of Eagle Scout"
+    issuer: "Boy Scouts of America"
+    year: 2010

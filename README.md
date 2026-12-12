@@ -10,23 +10,29 @@ A lightweight, Markdown-driven **Jekyll** portfolio hosted on GitHub Pages (`www
 | --- | --- |
 | `_config.yml` | Site title, navigation, social links, and exclusions |
 | `index.md` | Home page headline, intro copy, and recent work previews |
-| `engineering.md` | Engineering section intro |
+| `engineering.md` | Engineering digital resume & projects page |
 | `games.md` | Games section intro |
 | `music.md` | Music jukebox page |
 | `about.md` | About Me page |
-| `_engineering/` | Markdown files for each engineering project |
+| `_data/resume.yml` | Digital resume content (summary, experience, skills, education, PDF path) |
+| `_engineering/` | Markdown write-ups for each engineering project |
 | `_games/` | Markdown files for each game |
 | `_data/tracks.yml` | Tracklist for the Music Jukebox |
 | `assets/audio/` | Audio files (`.mp3`, `.m4a`, `.ogg`) for the Music Jukebox |
+| `assets/files/` | Static files such as your downloadable `resume.pdf` |
 | `_layouts/` & `_includes/` | Shared HTML page templates and reusable cards |
-| `assets/css/` & `assets/js/` | Stylesheets (including `jukebox.css`) and client scripts |
+| `assets/css/` & `assets/js/` | Stylesheets (`style.css`, `engineering.css`, `jukebox.css`) and client scripts |
 | `campfire/` | Existing campfire app (currently excluded from the published site) |
 
 ---
 
 ## Adding New Content
 
-### Engineering & Games
+### Engineering Digital Resume
+1. Edit `_data/resume.yml` to update your career summary, profile links, experience timeline, skills, education, or certifications.
+2. Place your resume PDF at `assets/files/resume.pdf` and uncomment `pdf: /assets/files/resume.pdf` in `_data/resume.yml` to activate the **View Resume (PDF)** button.
+
+### Engineering Projects & Games
 To add a new item to **Engineering** or **Games**, drop a new `.md` file into `_engineering/` or `_games/`. It will automatically appear on that section's page (and in the latest items on the Home page), sorted newest-first by `date`.
 
 #### Example `_engineering/my-project.md`
