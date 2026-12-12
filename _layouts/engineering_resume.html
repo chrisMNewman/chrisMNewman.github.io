@@ -132,7 +132,14 @@ layout: default
             <article class="eng-exp-card">
               {% if entry.roles and entry.roles.size > 0 %}
                 <div class="eng-exp-company-head">
-                  <h3 class="eng-exp-company-title">{{ entry.company }}</h3>
+                  <div class="eng-exp-brand">
+                    {% if entry.logo and entry.logo != "" %}
+                      <span class="eng-company-logo-wrap">
+                        <img class="eng-company-logo" src="{{ entry.logo | relative_url }}" alt="{{ entry.company }} logo" loading="lazy" />
+                      </span>
+                    {% endif %}
+                    <h3 class="eng-exp-company-title">{{ entry.company }}</h3>
+                  </div>
                   {% if entry.location and entry.location != "" %}
                     <span class="eng-exp-location">{{ entry.location }}</span>
                   {% endif %}
@@ -168,20 +175,29 @@ layout: default
                   {% endfor %}
                 </div>
               {% else %}
-                <div class="eng-exp-top">
-                  <h3 class="eng-exp-title">{{ entry.role }}</h3>
-                  {% if entry.period and entry.period != "" %}
-                    <span class="eng-exp-period">{{ entry.period }}</span>
+                <div class="eng-exp-head-wrap">
+                  {% if entry.logo and entry.logo != "" %}
+                    <span class="eng-company-logo-wrap">
+                      <img class="eng-company-logo" src="{{ entry.logo | relative_url }}" alt="{{ entry.company }} logo" loading="lazy" />
+                    </span>
                   {% endif %}
-                </div>
+                  <div class="eng-exp-head-text">
+                    <div class="eng-exp-top">
+                      <h3 class="eng-exp-title">{{ entry.role }}</h3>
+                      {% if entry.period and entry.period != "" %}
+                        <span class="eng-exp-period">{{ entry.period }}</span>
+                      {% endif %}
+                    </div>
 
-                {% if entry.company or entry.location %}
-                  <p class="eng-exp-sub">
-                    {% assign has_sub = false %}
-                    {% if entry.company and entry.company != "" %}<span>{{ entry.company }}</span>{% assign has_sub = true %}{% endif %}
-                    {% if entry.location and entry.location != "" %}{% if has_sub %}<span aria-hidden="true">·</span>{% endif %}<span>{{ entry.location }}</span>{% endif %}
-                  </p>
-                {% endif %}
+                    {% if entry.company or entry.location %}
+                      <p class="eng-exp-sub">
+                        {% assign has_sub = false %}
+                        {% if entry.company and entry.company != "" %}<span>{{ entry.company }}</span>{% assign has_sub = true %}{% endif %}
+                        {% if entry.location and entry.location != "" %}{% if has_sub %}<span aria-hidden="true">·</span>{% endif %}<span>{{ entry.location }}</span>{% endif %}
+                      </p>
+                    {% endif %}
+                  </div>
+                </div>
 
                 {% if entry.summary and entry.summary != "" %}
                   <p class="eng-exp-summary">{{ entry.summary }}</p>

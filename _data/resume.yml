@@ -27,6 +27,7 @@ summary: >
 
 experience:
   - company: "Jama Software"
+    logo: /assets/images/companies/jama.png
     role: "Software Engineer"
     period: "Jan 2022 – Nov 2026"
     highlights:
@@ -44,6 +45,7 @@ experience:
       - Agentic Workflows
 
   - company: "Siemens EDA"
+    logo: /assets/images/companies/siemens.png
     role: "Application Developer"
     period: "Jul 2015 – Dec 2021"
     highlights:
@@ -57,6 +59,7 @@ experience:
       - Microservices
 
   - company: "On Semiconductor"
+    logo: /assets/images/companies/onsemi.png
     role: "Software Developer Intern"
     period: "Jun 2014 – Dec 2014"
     highlights:
@@ -66,6 +69,7 @@ experience:
       - C#
 
   - company: "Intel"
+    logo: /assets/images/companies/intel.png
     role: "Software Developer Intern"
     period: "Apr 2013 – Sep 2013"
     highlights:
