@@ -42,9 +42,6 @@ layout: default
     </div>
 
     <nav class="eng-jump-nav" aria-label="Engineering page sections">
-      {% if resume.summary or resume.headline %}
-        <a class="eng-jump-link" href="#summary">Summary</a>
-      {% endif %}
       {% if resume.experience and resume.experience.size > 0 %}
         <a class="eng-jump-link" href="#experience">Experience</a>
       {% endif %}
@@ -65,55 +62,6 @@ layout: default
     <div class="collection-intro prose">
       {{ content }}
     </div>
-  {% endif %}
-
-  {% if resume.summary or resume.headline %}
-    <section id="summary" class="eng-section" aria-labelledby="heading-summary">
-      <div class="eng-section-header">
-        <div class="section-heading">
-          <span class="section-dot" aria-hidden="true"></span>
-          <h2 id="heading-summary">Summary</h2>
-        </div>
-      </div>
-
-      <div class="eng-summary-card">
-        <div class="card-accent" aria-hidden="true"></div>
-        <div class="eng-summary-body">
-          {% if resume.headline or resume.location or resume.profiles %}
-            <div class="eng-summary-top">
-              {% if resume.headline or resume.location %}
-                <p class="eng-summary-meta">
-                  {% assign has_loc_meta = false %}
-                  {% if resume.headline and resume.headline != "" %}<span>{{ resume.headline }}</span>{% assign has_loc_meta = true %}{% endif %}
-                  {% if resume.location and resume.location != "" %}{% if has_loc_meta %}<span aria-hidden="true">·</span>{% endif %}<span>{{ resume.location }}</span>{% endif %}
-                </p>
-              {% endif %}
-
-              {% if resume.profiles and resume.profiles.size > 0 %}
-                <ul class="eng-profile-list" aria-label="Engineering profiles">
-                  {% for profile in resume.profiles %}
-                    {% if profile.url and profile.url != "" %}
-                      <li>
-                        <a
-                          class="eng-profile-link"
-                          href="{{ profile.url }}"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >{{ profile.label }} &#8599;</a>
-                      </li>
-                    {% endif %}
-                  {% endfor %}
-                </ul>
-              {% endif %}
-            </div>
-          {% endif %}
-
-          {% if resume.summary and resume.summary != "" %}
-            <p class="eng-summary-text">{{ resume.summary }}</p>
-          {% endif %}
-        </div>
-      </div>
-    </section>
   {% endif %}
 
   {% if resume.experience and resume.experience.size > 0 %}
