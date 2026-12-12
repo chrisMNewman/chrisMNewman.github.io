@@ -239,6 +239,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 132px;
   height: 2.5rem;
   padding: 0.35rem 0.65rem;
   background-color: #f8f9fc;
@@ -250,7 +251,7 @@
 .eng-company-logo {
   height: 100%;
   width: auto;
-  max-width: 112px;
+  max-width: 100%;
   object-fit: contain;
   display: block;
 }
