@@ -45,9 +45,6 @@ layout: default
       {% if resume.experience and resume.experience.size > 0 %}
         <a class="eng-jump-link" href="#experience">Experience</a>
       {% endif %}
-      {% if resume.skills and resume.skills.size > 0 %}
-        <a class="eng-jump-link" href="#skills">Skills</a>
-      {% endif %}
       {% if resume.education and resume.education.size > 0 %}
         <a class="eng-jump-link" href="#education">Education</a>
       {% elsif resume.certifications and resume.certifications.size > 0 %}
@@ -171,32 +168,6 @@ layout: default
           </li>
         {% endfor %}
       </ol>
-    </section>
-  {% endif %}
-
-  {% if resume.skills and resume.skills.size > 0 %}
-    <section id="skills" class="eng-section" aria-labelledby="heading-skills">
-      <div class="eng-section-header">
-        <div class="section-heading">
-          <span class="section-dot" aria-hidden="true"></span>
-          <h2 id="heading-skills">Skills &amp; Qualifications</h2>
-        </div>
-      </div>
-
-      <div class="eng-skills-grid">
-        {% for group in resume.skills %}
-          <article class="eng-skill-card">
-            <h3 class="eng-skill-category">{{ group.category }}</h3>
-            {% if group.items and group.items.size > 0 %}
-              <ul class="tag-list" aria-label="{{ group.category }}">
-                {% for skill in group.items %}
-                  <li class="tag">{{ skill }}</li>
-                {% endfor %}
-              </ul>
-            {% endif %}
-          </article>
-        {% endfor %}
-      </div>
     </section>
   {% endif %}
 
