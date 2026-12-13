@@ -1,6 +1,9 @@
 ---
 layout: default
 ---
+{% assign resume = site.data.resume %}
+{% assign home_data = site.data.home %}
+
 <section class="hero">
   <div class="container hero-inner">
     <div class="hero-copy">
@@ -39,11 +42,74 @@ layout: default
       </div>
       <a class="section-more" href="{{ '/engineering/' | relative_url }}">View Resume &amp; Projects &rarr;</a>
     </div>
+
+    {% if resume %}
+      <div class="home-panel home-eng-panel">
+        <div class="home-panel-accent" aria-hidden="true"></div>
+        <div class="home-eng-body">
+          <div class="home-eng-top">
+            {% if resume.summary and resume.summary != "" %}
+              <div class="home-eng-summary-col">
+                <h3 class="home-sublabel">Qualifications Summary</h3>
+                <p class="home-eng-summary">{{ resume.summary }}</p>
+              </div>
+            {% endif %}
+
+            {% if resume.experience and resume.experience.size > 0 %}
+              <div class="home-eng-history-col">
+                <h3 class="home-sublabel">Experience Snapshot</h3>
+                <ul class="home-job-list">
+                  {% for entry in resume.experience %}
+                    <li class="home-job-item">
+                      <span class="home-job-company">{{ entry.company }}</span>
+                      {% if entry.roles and entry.roles.size > 0 %}
+                        <span class="home-job-role">{{ entry.roles[0].role }}</span>
+                        {% if entry.roles[0].period %}
+                          <span class="home-job-period">{{ entry.roles[0].period }}</span>
+                        {% endif %}
+                      {% else %}
+                        {% if entry.role %}
+                          <span class="home-job-role">{{ entry.role }}</span>
+                        {% endif %}
+                        {% if entry.period %}
+                          <span class="home-job-period">{{ entry.period }}</span>
+                        {% endif %}
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+          </div>
+
+          {% if resume.skills and resume.skills.size > 0 %}
+            <div class="home-eng-skills">
+              <h3 class="home-sublabel">Technical Skills</h3>
+              <dl class="home-skills-rows">
+                {% for group in resume.skills %}
+                  <div class="home-skill-row">
+                    <dt class="home-skill-cat">{{ group.category }}</dt>
+                    <dd class="home-skill-tags">
+                      <ul class="tag-list tag-list--compact" aria-label="{{ group.category }}">
+                        {% for skill in group.items %}
+                          <li class="tag tag--compact">{{ skill }}</li>
+                        {% endfor %}
+                      </ul>
+                    </dd>
+                  </div>
+                {% endfor %}
+              </dl>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
     {% assign eng_items = site.engineering | sort: "date" | reverse %}
     {% if eng_items.size > 0 %}
-      <div class="card-grid">
+      <div class="card-grid card-grid--compact">
         {% for entry in eng_items limit: 3 %}
-          {% include item_card.html item=entry section="engineering" %}
+          {% include compact_card.html item=entry section="engineering" %}
         {% endfor %}
       </div>
     {% else %}
@@ -61,11 +127,51 @@ layout: default
       </div>
       <a class="section-more" href="{{ '/games/' | relative_url }}">View all &rarr;</a>
     </div>
+
+    {% if home_data.games_showcase and home_data.games_showcase.images and home_data.games_showcase.images.size > 0 %}
+      <div class="home-panel home-games-panel">
+        <div class="home-panel-accent" aria-hidden="true"></div>
+        <div class="home-games-body">
+          <div class="home-games-gallery">
+            {% for shot in home_data.games_showcase.images limit: 3 %}
+              <figure class="home-game-tile">
+                {% if shot.src and shot.src != "" %}
+                  <div class="home-game-frame">
+                    <img
+                      src="{{ shot.src | relative_url }}"
+                      alt="{{ shot.alt | default: shot.title }}"
+                      loading="lazy"
+                    />
+                  </div>
+                {% else %}
+                  <div class="home-game-frame home-placeholder home-placeholder--game" aria-label="{{ shot.title }}">
+                    <span class="home-placeholder-badge">0{{ forloop.index }}</span>
+                    <div class="home-placeholder-shapes" aria-hidden="true">
+                      <span class="ph-shape ph-shape--circle"></span>
+                      <span class="ph-shape ph-shape--square"></span>
+                      <span class="ph-shape ph-shape--bar"></span>
+                    </div>
+                    <span class="home-placeholder-label">{{ shot.title }}</span>
+                  </div>
+                {% endif %}
+                {% if shot.caption and shot.caption != "" %}
+                  <figcaption class="home-tile-caption">{{ shot.caption }}</figcaption>
+                {% endif %}
+              </figure>
+            {% endfor %}
+          </div>
+          {% if home_data.games_showcase.caption and home_data.games_showcase.caption != "" %}
+            <p class="home-gallery-note">{{ home_data.games_showcase.caption }}</p>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
     {% assign game_items = site.games | sort: "date" | reverse %}
     {% if game_items.size > 0 %}
-      <div class="card-grid">
+      <div class="card-grid card-grid--compact">
         {% for entry in game_items limit: 3 %}
-          {% include item_card.html item=entry section="games" %}
+          {% include compact_card.html item=entry section="games" %}
         {% endfor %}
       </div>
     {% else %}
@@ -81,57 +187,180 @@ layout: default
         <span class="section-dot" aria-hidden="true"></span>
         <h2>Music</h2>
       </div>
-      <a class="section-more" href="{{ '/music/' | relative_url }}">View all &rarr;</a>
+      <a class="section-more" href="{{ '/music/' | relative_url }}">Open Full Jukebox &rarr;</a>
     </div>
+
+    {% if home_data.music_showcase %}
+      {% assign ms = home_data.music_showcase %}
+      <div class="home-panel home-music-process">
+        <div class="home-panel-accent" aria-hidden="true"></div>
+        <div class="home-music-process-grid">
+          <div class="home-music-process-copy">
+            {% if ms.heading and ms.heading != "" %}
+              <h3 class="home-process-heading">{{ ms.heading }}</h3>
+            {% endif %}
+            {% if ms.body and ms.body != "" %}
+              <p class="home-process-body">{{ ms.body }}</p>
+            {% endif %}
+          </div>
+
+          <figure class="home-music-process-media">
+            {% if ms.image and ms.image != "" %}
+              <div class="home-process-frame">
+                <img
+                  src="{{ ms.image | relative_url }}"
+                  alt="{{ ms.image_alt | default: ms.heading }}"
+                  loading="lazy"
+                />
+              </div>
+            {% else %}
+              <div class="home-process-frame home-placeholder home-placeholder--music" aria-label="{{ ms.image_alt | default: 'Music placeholder' }}">
+                <div class="home-placeholder-waves" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span class="home-placeholder-label">{{ ms.image_caption | default: "Studio Photo Placeholder" }}</span>
+              </div>
+            {% endif %}
+          </figure>
+        </div>
+      </div>
+    {% endif %}
+
     {% assign music_tracks = site.data.tracks %}
     {% if music_tracks and music_tracks.size > 0 %}
-      <div class="card-grid">
-        {% for track in music_tracks limit: 3 %}
-          {% assign track_href = '/music/' | relative_url %}
-          {% if track.id %}
-            {% assign track_href = track_href | append: '#' | append: track.id %}
-          {% endif %}
-          <article class="card" data-section="music">
-            <div class="card-accent" aria-hidden="true"></div>
-            {% if track.image %}
-              <a class="card-media" href="{{ track_href }}">
-                <img src="{{ track.image | relative_url }}" alt="{{ track.title }}" loading="lazy" />
-              </a>
-            {% endif %}
-            <div class="card-body">
-              {% if track.year or track.duration or track.album %}
-                <p class="card-meta">
-                  {% assign has_meta = false %}
-                  {% if track.year %}<span>{{ track.year }}</span>{% assign has_meta = true %}{% endif %}
-                  {% if track.album %}{% if has_meta %}<span aria-hidden="true">·</span>{% endif %}<span>{{ track.album }}</span>{% assign has_meta = true %}{% endif %}
-                  {% if track.duration %}{% if has_meta %}<span aria-hidden="true">·</span>{% endif %}<span>{{ track.duration }}</span>{% endif %}
-                </p>
-              {% endif %}
-              <h3 class="card-title">
-                <a href="{{ track_href }}">{{ track.title }}</a>
-              </h3>
-              {% if track.summary %}
-                <p class="card-summary">{{ track.summary }}</p>
-              {% endif %}
-              {% if track.tags and track.tags.size > 0 %}
-                <ul class="tag-list" aria-label="Tags">
-                  {% for tag in track.tags %}
-                    <li class="tag">{{ tag }}</li>
-                  {% endfor %}
-                </ul>
-              {% endif %}
+      {% assign letters = "A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z" | split: "," %}
+      {% assign first_track = music_tracks[0] %}
+
+      <div id="home-jukebox" class="home-jukebox-wrap" aria-label="Homepage mini jukebox">
+        <div class="home-mini-jb">
+          <div class="home-mini-jb-bar">
+            <span class="home-mini-jb-label">MINI JUKEBOX</span>
+            <div class="home-jb-eq" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
             </div>
-            <div class="card-footer">
-              <a class="card-link" href="{{ track_href }}">Play in Jukebox &rarr;</a>
-              {% if track.link %}
-                <a class="card-ext-link" href="{{ track.link }}" target="_blank" rel="noopener noreferrer">
-                  {{ track.link_label | default: "Listen" }} &#8599;
-                </a>
-              {% endif %}
+          </div>
+
+          <div class="home-mini-jb-deck">
+            <div class="home-mini-jb-art">
+              <img id="home-jb-cover" class="home-jb-cover" src="" alt="" hidden />
+              <div id="home-jb-vinyl" class="home-jb-vinyl" aria-hidden="true">
+                <div class="home-jb-vinyl-grooves"></div>
+                <div class="home-jb-vinyl-label">
+                  <span id="home-jb-vinyl-code" class="home-jb-vinyl-code">A1</span>
+                  <span class="home-jb-vinyl-spindle"></span>
+                </div>
+              </div>
             </div>
-          </article>
-        {% endfor %}
+
+            <div class="home-mini-jb-info">
+              <span id="home-jb-meta" class="home-jb-meta">A1{% if first_track.year %} &middot; {{ first_track.year }}{% endif %}{% if first_track.album %} &middot; {{ first_track.album }}{% endif %}</span>
+              <h3 id="home-jb-title" class="home-jb-title">{{ first_track.title }}</h3>
+            </div>
+          </div>
+
+          <div class="home-mini-jb-progress">
+            <span id="home-jb-current" class="home-jb-time">0:00</span>
+            <input
+              id="home-jb-seek"
+              class="home-jb-range"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+              aria-label="Seek track position"
+            />
+            <span id="home-jb-duration" class="home-jb-time">{{ first_track.duration | default: "0:00" }}</span>
+          </div>
+
+          <div class="home-mini-jb-controls">
+            <button id="home-jb-prev" class="btn btn-secondary home-jb-btn" type="button" aria-label="Previous track">Prev</button>
+            <button id="home-jb-play" class="btn btn-primary home-jb-btn home-jb-btn--play" type="button">Play</button>
+            <button id="home-jb-next" class="btn btn-secondary home-jb-btn" type="button" aria-label="Next track">Next</button>
+          </div>
+
+          <p id="home-jb-notice" class="home-jb-notice" hidden></p>
+        </div>
+
+        <div class="home-track-panel">
+          <div class="home-track-panel-head">
+            <span class="home-track-panel-title">Tracks</span>
+            <span class="home-track-panel-count">{{ music_tracks.size }} {% if music_tracks.size == 1 %}track{% else %}tracks{% endif %}</span>
+          </div>
+
+          <div class="home-track-list" role="list" aria-label="Homepage tracklist">
+            {% for track in music_tracks %}
+              {% assign row_idx = forloop.index0 | divided_by: 4 %}
+              {% assign col_num = forloop.index0 | modulo: 4 | plus: 1 %}
+              {% assign slot_letter = letters[row_idx] | default: "Z" %}
+              {% assign slot_code = slot_letter | append: col_num %}
+              <button
+                type="button"
+                role="listitem"
+                class="home-track-row{% if forloop.first %} home-track-row--active{% endif %}"
+                data-index="{{ forloop.index0 }}"
+                data-id="{{ track.id }}"
+                aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+              >
+                <span class="home-track-code">{{ slot_code }}</span>
+                <span class="home-track-meta">
+                  <span class="home-track-title">{{ track.title }}</span>
+                  {% if track.year or track.album %}
+                    <span class="home-track-sub">
+                      {% if track.year %}{{ track.year }}{% endif %}
+                      {% if track.year and track.album %} &middot; {% endif %}
+                      {% if track.album %}{{ track.album }}{% endif %}
+                    </span>
+                  {% endif %}
+                </span>
+                {% if track.duration %}
+                  <span class="home-track-dur">{{ track.duration }}</span>
+                {% endif %}
+              </button>
+            {% endfor %}
+          </div>
+        </div>
       </div>
+
+      <audio id="home-jb-audio" preload="metadata"></audio>
+
+      <script id="home-jukebox-tracks" type="application/json">
+[
+{% for track in music_tracks %}
+  {% assign row_idx = forloop.index0 | divided_by: 4 %}
+  {% assign col_num = forloop.index0 | modulo: 4 | plus: 1 %}
+  {% assign slot_letter = letters[row_idx] | default: "Z" %}
+  {% assign slot_code = slot_letter | append: col_num %}
+  {% assign track_audio = "" %}
+  {% if track.audio %}
+    {% if track.audio contains "://" %}
+      {% assign track_audio = track.audio %}
+    {% else %}
+      {% assign track_audio = track.audio | relative_url %}
+    {% endif %}
+  {% endif %}
+  {% assign track_image = "" %}
+  {% if track.image %}
+    {% if track.image contains "://" %}
+      {% assign track_image = track.image %}
+    {% else %}
+      {% assign track_image = track.image | relative_url %}
+    {% endif %}
+  {% endif %}
+  {% unless forloop.first %},{% endunless %}{
+    "slot": {{ slot_code | jsonify }},
+    "id": {{ track.id | default: slot_code | jsonify }},
+    "title": {{ track.title | default: "Untitled Track" | jsonify }},
+    "year": {{ track.year | jsonify }},
+    "duration": {{ track.duration | jsonify }},
+    "album": {{ track.album | jsonify }},
+    "audio": {{ track_audio | jsonify }},
+    "image": {{ track_image | jsonify }}
+  }
+{% endfor %}
+]
+      </script>
+
+      <script src="{{ '/assets/js/home-jukebox.js' | relative_url }}" defer></script>
     {% else %}
       <p class="empty-state">Music coming soon.</p>
     {% endif %}

@@ -1,0 +1,34 @@
+{% assign item = include.item %}
+{% assign card_section = include.section | default: item.section_title | default: "engineering" | downcase %}
+<a class="card card--compact" data-section="{{ card_section }}" href="{{ item.url | relative_url }}">
+  <div class="card-accent card-accent--compact" aria-hidden="true"></div>
+  <div class="card-body card-body--compact">
+    <div class="card-compact-top">
+      {% if item.year or item.role or item.platform %}
+        <span class="card-meta card-meta--compact">
+          {% assign has_meta = false %}
+          {% if item.year %}<span>{{ item.year }}</span>{% assign has_meta = true %}{% endif %}
+          {% if item.role %}{% if has_meta %}<span aria-hidden="true">&middot;</span>{% endif %}<span>{{ item.role }}</span>{% assign has_meta = true %}{% endif %}
+          {% if item.platform %}{% if has_meta %}<span aria-hidden="true">&middot;</span>{% endif %}<span>{{ item.platform }}</span>{% endif %}
+        </span>
+      {% else %}
+        <span class="card-meta card-meta--compact"></span>
+      {% endif %}
+      <span class="card-compact-arrow" aria-hidden="true">&rarr;</span>
+    </div>
+
+    <h3 class="card-title card-title--compact">{{ item.title }}</h3>
+
+    {% if item.summary %}
+      <p class="card-summary card-summary--compact">{{ item.summary }}</p>
+    {% endif %}
+
+    {% if item.tags and item.tags.size > 0 %}
+      <ul class="tag-list tag-list--compact" aria-label="Tags">
+        {% for tag in item.tags limit: 3 %}
+          <li class="tag tag--compact">{{ tag }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</a>

@@ -1,0 +1,34 @@
+# ==============================================================================
+# Homepage Showcase Content
+# ------------------------------------------------------------------------------
+# Edit this file to update the Games screenshot gallery and Music process panel
+# displayed on the homepage (/).
+# Engineering summary/experience/skills are pulled automatically from
+# _data/resume.yml, and Music tracks are pulled from _data/tracks.yml.
+# ==============================================================================
+
+games_showcase:
+  caption: "Snapshots from playable prototypes, game jams, and personal projects."
+  images:
+    - title: "Game Preview 01"
+      caption: "Placeholder — add a screenshot in assets/images/"
+      # src: /assets/images/game-shot-1.png
+      # alt: "Screenshot of ..."
+    - title: "Game Preview 02"
+      caption: "Placeholder — add a screenshot in assets/images/"
+      # src: /assets/images/game-shot-2.png
+      # alt: "Screenshot of ..."
+    - title: "Game Preview 03"
+      caption: "Placeholder — add a screenshot in assets/images/"
+      # src: /assets/images/game-shot-3.png
+      # alt: "Screenshot of ..."
+
+music_showcase:
+  heading: "How I Make Music"
+  body: >
+    Placeholder text describing my music-making process — instruments, synths,
+    DAW workflow, and the ideas behind original tracks and game soundtracks.
+    Update this copy and swap in a photo via _data/home.yml whenever ready.
+  image_alt: "Music studio placeholder"
+  image_caption: "Studio / gear photo placeholder"
+  # image: /assets/images/music-process.jpg
