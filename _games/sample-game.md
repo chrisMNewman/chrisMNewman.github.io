@@ -3,6 +3,7 @@ title: "Sample Game"
 date: 2026-01-10
 year: 2026
 platform: "Web / Desktop"
+featured: true
 summary: "An editable starter template showing how games appear on the site, with optional itch.io embeds."
 tags:
   - Prototype
@@ -12,6 +13,9 @@ link_label: "Play / Source"
 # Optional cover image (place image files in assets/images/ and uncomment below):
 # image: /assets/images/my-game.png
 # image_alt: "Gameplay screenshot"
+# Optional homepage featured banner/summary overrides:
+# featured_image: /assets/images/my-game-banner.png
+# featured_summary: "Custom homepage blurb when featured."
 # Optional playable embed URL (e.g. an itch.io or YouTube embed URL):
 # embed: "https://www.youtube.com/embed/VIDEO_ID"
 ---

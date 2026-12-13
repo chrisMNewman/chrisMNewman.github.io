@@ -20,10 +20,7 @@ summary: >
   Software Engineer experienced in developing and maintaining full-stack enterprise
   systems using Java, Spring Boot microservices, REST APIs, React, and relational
   databases. Led large-scale application feature projects and collaborated with
-  product and UX teams to translate requirements into technical solutions. Automated
-  Oracle CRM and Java microservice release operations, reducing deployment
-  preparation time by 90%, and resolved a production SQL issue affecting the largest
-  customer.
+  product and UX teams to translate requirements into technical solutions.
 
 experience:
   - company: "Jama Software"
@@ -62,6 +59,7 @@ experience:
     logo: /assets/images/companies/onsemi.png
     role: "Software Developer Intern"
     period: "Jun 2014 – Dec 2014"
+    internship: true
     highlights:
       - "Performed code analysis and wrote documentation for an ASP.NET MVC data management program, enabling the team to re-utilize an application that had previously been abandoned due to complexity."
     tags:
@@ -72,6 +70,7 @@ experience:
     logo: /assets/images/companies/intel.png
     role: "Software Developer Intern"
     period: "Apr 2013 – Sep 2013"
+    internship: true
     highlights:
       - "Developed proof-of-concept JavaScript and C++ applications to monitor data between a network of multiple servers to retrieve and monitor statuses of co-processors in the network."
     tags:

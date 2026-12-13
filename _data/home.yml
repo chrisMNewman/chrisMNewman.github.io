@@ -1,0 +1,25 @@
+# ==============================================================================
+# Homepage Showcase Content
+# ------------------------------------------------------------------------------
+# Edit this file to configure homepage-specific display options and the Music
+# process panel displayed on the homepage (/).
+# - Engineering summary/experience/skills are pulled from _data/resume.yml
+# - Featured Game & other game cards are pulled from _games/*.md
+# - Music tracks are pulled from _data/tracks.yml
+# ==============================================================================
+
+engineering_showcase:
+  skill_categories:
+    - "Languages"
+    - "Frameworks"
+    - "Engineering"
+
+music_showcase:
+  heading: "How I Make Music"
+  body: >
+    Placeholder text describing my music-making process — instruments, synths,
+    DAW workflow, and the ideas behind original tracks and game soundtracks.
+    Update this copy and swap in a photo via _data/home.yml whenever ready.
+  image_alt: "Music studio placeholder"
+  image_caption: "Studio / gear photo placeholder"
+  # image: /assets/images/music-process.jpg
