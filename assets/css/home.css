@@ -187,6 +187,23 @@
   transform: translateX(3px);
 }
 
+.card-compact-media {
+  aspect-ratio: 2 / 1;
+  width: 100%;
+  margin: 0.25rem 0 0.35rem;
+  border-radius: var(--radius-sm);
+  border: var(--border-w) solid var(--border);
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+}
+
+.card-compact-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .card-title--compact {
   font-size: 0.98rem;
   line-height: 1.25;
@@ -220,54 +237,100 @@
 }
 
 /* ==========================================================================
-   Games Showcase Panel (3 Side-by-Side 16:9 Tiles)
+   Featured Game Panel (Wide Banner Top + Details Below)
    ========================================================================== */
 
-.home-games-body {
-  padding: 1.25rem 1.35rem;
-}
-
-.home-games-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.home-game-tile {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.home-game-frame {
-  aspect-ratio: 16 / 9;
+.home-featured-media {
+  display: block;
+  aspect-ratio: 21 / 9;
   width: 100%;
-  border-radius: var(--radius-sm);
-  border: var(--border-w) solid var(--border);
   overflow: hidden;
   background-color: var(--bg-subtle);
+  border-bottom: var(--border-w) solid var(--border);
+  text-decoration: none;
 }
 
-.home-game-frame img {
+.home-featured-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 260ms ease;
 }
 
-.home-tile-caption {
-  font-size: 0.78rem;
-  line-height: 1.35;
+.home-featured-game:hover .home-featured-media img {
+  transform: scale(1.02);
+}
+
+.home-featured-body {
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.home-featured-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.home-featured-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   color: var(--ink-muted);
 }
 
-.home-gallery-note {
-  margin: 0.95rem 0 0;
-  padding-top: 0.8rem;
-  border-top: var(--border-w) solid var(--border-subtle);
-  font-size: 0.86rem;
+.home-featured-pill {
+  padding: 0.14rem 0.48rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--btn-text);
+  background-color: var(--section-accent);
+  border: 1.5px solid var(--border);
+  border-radius: 3px;
+}
+
+.home-featured-title {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.home-featured-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.home-featured-title a:hover {
+  color: var(--section-accent);
+  opacity: 1;
+}
+
+.home-featured-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
   color: var(--ink-muted);
+  max-width: 66ch;
+}
+
+.home-featured-actions {
+  flex: 0 0 auto;
+}
+
+.home-featured-cta {
+  white-space: nowrap;
 }
 
 /* Matte Bauhaus Geometric Placeholders */
@@ -282,6 +345,32 @@
   background-image:
     radial-gradient(var(--border-subtle) 1px, transparent 1px);
   background-size: 14px 14px;
+}
+
+.home-placeholder--featured {
+  width: 100%;
+  height: 100%;
+}
+
+.home-placeholder--compact {
+  width: 100%;
+  height: 100%;
+  padding: 0.65rem;
+  gap: 0.4rem;
+}
+
+.home-placeholder--compact .ph-shape--circle {
+  width: 18px;
+  height: 18px;
+}
+
+.home-placeholder--compact .ph-shape--square {
+  width: 16px;
+  height: 16px;
+}
+
+.home-placeholder--compact .home-placeholder-label {
+  font-size: 0.68rem;
 }
 
 .home-placeholder-badge {
@@ -747,9 +836,20 @@
   .home-jukebox-wrap {
     grid-template-columns: 1fr;
   }
+}
 
-  .home-games-gallery {
-    grid-template-columns: 1fr;
+@media (max-width: 700px) {
+  .home-featured-media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .home-featured-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-featured-cta {
+    width: fit-content;
   }
 }
 
@@ -760,7 +860,7 @@
   }
 
   .home-eng-body,
-  .home-games-body,
+  .home-featured-body,
   .home-music-process-grid {
     padding: 1rem;
   }

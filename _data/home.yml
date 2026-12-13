@@ -1,27 +1,18 @@
 # ==============================================================================
 # Homepage Showcase Content
 # ------------------------------------------------------------------------------
-# Edit this file to update the Games screenshot gallery and Music process panel
-# displayed on the homepage (/).
-# Engineering summary/experience/skills are pulled automatically from
-# _data/resume.yml, and Music tracks are pulled from _data/tracks.yml.
+# Edit this file to configure homepage-specific display options and the Music
+# process panel displayed on the homepage (/).
+# - Engineering summary/experience/skills are pulled from _data/resume.yml
+# - Featured Game & other game cards are pulled from _games/*.md
+# - Music tracks are pulled from _data/tracks.yml
 # ==============================================================================
 
-games_showcase:
-  caption: "Snapshots from playable prototypes, game jams, and personal projects."
-  images:
-    - title: "Game Preview 01"
-      caption: "Placeholder — add a screenshot in assets/images/"
-      # src: /assets/images/game-shot-1.png
-      # alt: "Screenshot of ..."
-    - title: "Game Preview 02"
-      caption: "Placeholder — add a screenshot in assets/images/"
-      # src: /assets/images/game-shot-2.png
-      # alt: "Screenshot of ..."
-    - title: "Game Preview 03"
-      caption: "Placeholder — add a screenshot in assets/images/"
-      # src: /assets/images/game-shot-3.png
-      # alt: "Screenshot of ..."
+engineering_showcase:
+  skill_categories:
+    - "Languages"
+    - "Frameworks"
+    - "Engineering"
 
 music_showcase:
   heading: "How I Make Music"

@@ -60,22 +60,24 @@ layout: default
                 <h3 class="home-sublabel">Experience Snapshot</h3>
                 <ul class="home-job-list">
                   {% for entry in resume.experience %}
-                    <li class="home-job-item">
-                      <span class="home-job-company">{{ entry.company }}</span>
-                      {% if entry.roles and entry.roles.size > 0 %}
-                        <span class="home-job-role">{{ entry.roles[0].role }}</span>
-                        {% if entry.roles[0].period %}
-                          <span class="home-job-period">{{ entry.roles[0].period }}</span>
+                    {% unless entry.internship %}
+                      <li class="home-job-item">
+                        <span class="home-job-company">{{ entry.company }}</span>
+                        {% if entry.roles and entry.roles.size > 0 %}
+                          <span class="home-job-role">{{ entry.roles[0].role }}</span>
+                          {% if entry.roles[0].period %}
+                            <span class="home-job-period">{{ entry.roles[0].period }}</span>
+                          {% endif %}
+                        {% else %}
+                          {% if entry.role %}
+                            <span class="home-job-role">{{ entry.role }}</span>
+                          {% endif %}
+                          {% if entry.period %}
+                            <span class="home-job-period">{{ entry.period }}</span>
+                          {% endif %}
                         {% endif %}
-                      {% else %}
-                        {% if entry.role %}
-                          <span class="home-job-role">{{ entry.role }}</span>
-                        {% endif %}
-                        {% if entry.period %}
-                          <span class="home-job-period">{{ entry.period }}</span>
-                        {% endif %}
-                      {% endif %}
-                    </li>
+                      </li>
+                    {% endunless %}
                   {% endfor %}
                 </ul>
               </div>
@@ -83,20 +85,31 @@ layout: default
           </div>
 
           {% if resume.skills and resume.skills.size > 0 %}
+            {% assign allowed_cats = home_data.engineering_showcase.skill_categories %}
             <div class="home-eng-skills">
               <h3 class="home-sublabel">Technical Skills</h3>
               <dl class="home-skills-rows">
                 {% for group in resume.skills %}
-                  <div class="home-skill-row">
-                    <dt class="home-skill-cat">{{ group.category }}</dt>
-                    <dd class="home-skill-tags">
-                      <ul class="tag-list tag-list--compact" aria-label="{{ group.category }}">
-                        {% for skill in group.items %}
-                          <li class="tag tag--compact">{{ skill }}</li>
-                        {% endfor %}
-                      </ul>
-                    </dd>
-                  </div>
+                  {% assign show_skill_group = false %}
+                  {% if allowed_cats and allowed_cats.size > 0 %}
+                    {% if allowed_cats contains group.category %}
+                      {% assign show_skill_group = true %}
+                    {% endif %}
+                  {% else %}
+                    {% assign show_skill_group = true %}
+                  {% endif %}
+                  {% if show_skill_group %}
+                    <div class="home-skill-row">
+                      <dt class="home-skill-cat">{{ group.category }}</dt>
+                      <dd class="home-skill-tags">
+                        <ul class="tag-list tag-list--compact" aria-label="{{ group.category }}">
+                          {% for skill in group.items %}
+                            <li class="tag tag--compact">{{ skill }}</li>
+                          {% endfor %}
+                        </ul>
+                      </dd>
+                    </div>
+                  {% endif %}
                 {% endfor %}
               </dl>
             </div>
@@ -128,52 +141,94 @@ layout: default
       <a class="section-more" href="{{ '/games/' | relative_url }}">View all &rarr;</a>
     </div>
 
-    {% if home_data.games_showcase and home_data.games_showcase.images and home_data.games_showcase.images.size > 0 %}
-      <div class="home-panel home-games-panel">
-        <div class="home-panel-accent" aria-hidden="true"></div>
-        <div class="home-games-body">
-          <div class="home-games-gallery">
-            {% for shot in home_data.games_showcase.images limit: 3 %}
-              <figure class="home-game-tile">
-                {% if shot.src and shot.src != "" %}
-                  <div class="home-game-frame">
-                    <img
-                      src="{{ shot.src | relative_url }}"
-                      alt="{{ shot.alt | default: shot.title }}"
-                      loading="lazy"
-                    />
-                  </div>
-                {% else %}
-                  <div class="home-game-frame home-placeholder home-placeholder--game" aria-label="{{ shot.title }}">
-                    <span class="home-placeholder-badge">0{{ forloop.index }}</span>
-                    <div class="home-placeholder-shapes" aria-hidden="true">
-                      <span class="ph-shape ph-shape--circle"></span>
-                      <span class="ph-shape ph-shape--square"></span>
-                      <span class="ph-shape ph-shape--bar"></span>
-                    </div>
-                    <span class="home-placeholder-label">{{ shot.title }}</span>
-                  </div>
-                {% endif %}
-                {% if shot.caption and shot.caption != "" %}
-                  <figcaption class="home-tile-caption">{{ shot.caption }}</figcaption>
-                {% endif %}
-              </figure>
-            {% endfor %}
-          </div>
-          {% if home_data.games_showcase.caption and home_data.games_showcase.caption != "" %}
-            <p class="home-gallery-note">{{ home_data.games_showcase.caption }}</p>
-          {% endif %}
-        </div>
-      </div>
-    {% endif %}
-
     {% assign game_items = site.games | sort: "date" | reverse %}
     {% if game_items.size > 0 %}
-      <div class="card-grid card-grid--compact">
-        {% for entry in game_items limit: 3 %}
-          {% include compact_card.html item=entry section="games" %}
-        {% endfor %}
-      </div>
+      {% assign featured_game = false %}
+      {% for g in game_items %}
+        {% if g.featured %}
+          {% unless featured_game %}
+            {% assign featured_game = g %}
+          {% endunless %}
+        {% endif %}
+      {% endfor %}
+      {% unless featured_game %}
+        {% assign featured_game = game_items[0] %}
+      {% endunless %}
+
+      {% assign feat_img = featured_game.featured_image | default: featured_game.image %}
+      {% assign feat_summary = featured_game.featured_summary | default: featured_game.summary %}
+
+      <article class="home-panel home-featured-game">
+        <div class="home-panel-accent" aria-hidden="true"></div>
+        <a class="home-featured-media" href="{{ featured_game.url | relative_url }}">
+          {% if feat_img and feat_img != "" %}
+            <img
+              src="{{ feat_img | relative_url }}"
+              alt="{{ featured_game.image_alt | default: featured_game.title }}"
+              loading="lazy"
+            />
+          {% else %}
+            <div class="home-placeholder home-placeholder--featured" aria-label="{{ featured_game.title }}">
+              <span class="home-placeholder-badge">FEATURED</span>
+              <div class="home-placeholder-shapes" aria-hidden="true">
+                <span class="ph-shape ph-shape--circle"></span>
+                <span class="ph-shape ph-shape--square"></span>
+                <span class="ph-shape ph-shape--bar"></span>
+              </div>
+              <span class="home-placeholder-label">Wide Banner Placeholder — add image: in _games/</span>
+            </div>
+          {% endif %}
+        </a>
+
+        <div class="home-featured-body">
+          <div class="home-featured-copy">
+            <div class="home-featured-meta">
+              <span class="home-featured-pill">Featured Game</span>
+              {% if featured_game.year %}<span>{{ featured_game.year }}</span>{% endif %}
+              {% if featured_game.year and featured_game.platform %}<span aria-hidden="true">&middot;</span>{% endif %}
+              {% if featured_game.platform %}<span>{{ featured_game.platform }}</span>{% endif %}
+            </div>
+            <h3 class="home-featured-title">
+              <a href="{{ featured_game.url | relative_url }}">{{ featured_game.title }}</a>
+            </h3>
+            {% if feat_summary and feat_summary != "" %}
+              <p class="home-featured-desc">{{ feat_summary }}</p>
+            {% endif %}
+            {% if featured_game.tags and featured_game.tags.size > 0 %}
+              <ul class="tag-list tag-list--compact" aria-label="Featured game tags">
+                {% for tag in featured_game.tags %}
+                  <li class="tag tag--compact">{{ tag }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+
+          <div class="home-featured-actions">
+            <a class="btn btn-primary home-featured-cta" href="{{ featured_game.url | relative_url }}">View Game &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      {% assign other_count = 0 %}
+      {% for entry in game_items %}
+        {% unless entry.url == featured_game.url %}
+          {% assign other_count = other_count | plus: 1 %}
+        {% endunless %}
+      {% endfor %}
+
+      {% if other_count > 0 %}
+        <div class="card-grid card-grid--compact">
+          {% assign shown_other = 0 %}
+          {% for entry in game_items %}
+            {% unless entry.url == featured_game.url %}
+              {% if shown_other < 3 %}
+                {% include compact_card.html item=entry section="games" %}
+                {% assign shown_other = shown_other | plus: 1 %}
+              {% endif %}
+            {% endunless %}
+          {% endfor %}
+        </div>
+      {% endif %}
     {% else %}
       <p class="empty-state">Games coming soon.</p>
     {% endif %}

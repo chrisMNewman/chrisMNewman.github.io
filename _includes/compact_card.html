@@ -17,6 +17,24 @@
       <span class="card-compact-arrow" aria-hidden="true">&rarr;</span>
     </div>
 
+    <div class="card-compact-media">
+      {% if item.image and item.image != "" %}
+        <img
+          src="{{ item.image | relative_url }}"
+          alt="{{ item.image_alt | default: item.title }}"
+          loading="lazy"
+        />
+      {% else %}
+        <div class="home-placeholder home-placeholder--compact" aria-hidden="true">
+          <span class="home-placeholder-shapes">
+            <span class="ph-shape ph-shape--circle"></span>
+            <span class="ph-shape ph-shape--square"></span>
+          </span>
+          <span class="home-placeholder-label">{% if card_section == "games" %}Game Image Placeholder{% else %}Project Image Placeholder{% endif %}</span>
+        </div>
+      {% endif %}
+    </div>
+
     <h3 class="card-title card-title--compact">{{ item.title }}</h3>
 
     {% if item.summary %}
