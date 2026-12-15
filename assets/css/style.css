@@ -109,6 +109,22 @@
   --section-accent: var(--accent-about);
 }
 
+/* Per-Section Page Backgrounds (Engineering, Games, Music) */
+.site-main[data-page-section="engineering"] {
+  background-color: var(--eng-bg);
+  transition: background-color 200ms ease;
+}
+
+.site-main[data-page-section="games"] {
+  background-color: var(--games-bg);
+  transition: background-color 200ms ease;
+}
+
+.site-main[data-page-section="music"] {
+  background-color: var(--music-bg);
+  transition: background-color 200ms ease;
+}
+
 /* ==========================================================================
    Base & Reset
    ========================================================================== */
