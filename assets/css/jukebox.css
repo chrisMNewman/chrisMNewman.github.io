@@ -553,6 +553,7 @@ body.lounge-mode {
   align-items: center;
   justify-content: center;
   min-height: 100vh;
+  background-color: transparent;
 }
 
 .lounge-mode .page-container {

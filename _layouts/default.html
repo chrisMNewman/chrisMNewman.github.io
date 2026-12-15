@@ -34,7 +34,15 @@
 
   {% include header.html %}
 
-  <main id="main-content" class="site-main">
+  {% assign main_section = "" %}
+  {% if page.url contains "/engineering" %}
+    {% assign main_section = "engineering" %}
+  {% elsif page.url contains "/games" %}
+    {% assign main_section = "games" %}
+  {% elsif page.url contains "/music" %}
+    {% assign main_section = "music" %}
+  {% endif %}
+  <main id="main-content" class="site-main"{% if main_section != "" %} data-page-section="{{ main_section }}"{% endif %}>
     {{ content }}
   </main>
 

@@ -3,6 +3,21 @@
    Matches Matte Bauhaus + Crisp Ink (2px) + Flat Offset design system.
    ========================================================================== */
 
+/* Section-Tinted Homepage Bands
+   -------------------------------------------------------------------------- */
+
+.home-section[data-section="engineering"] {
+  background-color: var(--eng-bg);
+}
+
+.home-section[data-section="games"] {
+  background-color: var(--games-bg);
+}
+
+.home-section[data-section="music"] {
+  background-color: var(--music-bg);
+}
+
 /* Shared Home Showcase Panel
    -------------------------------------------------------------------------- */
 

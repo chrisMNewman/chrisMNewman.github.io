@@ -13,7 +13,10 @@
   --bg: #1d2026;
   --bg-subtle: #252932;
   --header-bg: #181b20;
-  --hero-bg: #22262e;
+  --hero-bg: #283548;
+  --eng-bg: #1d232c;
+  --games-bg: #261f22;
+  --music-bg: #26231c;
   --surface: #282c35;
   --surface-hover: #2d323d;
   --card-footer-bg: #21252d;
@@ -58,16 +61,19 @@
   color-scheme: light;
 
   /* Lavender Fog (Light Mode) */
-  --bg: #efeff5;
-  --bg-subtle: #e2e2ec;
+  --bg: #e3e3ee;
+  --bg-subtle: #d7d7e4;
   --header-bg: #f7f7fb;
-  --hero-bg: #e8e8f2;
+  --hero-bg: #adb7d2;
+  --eng-bg: #d8e0ec;
+  --games-bg: #e6d9d7;
+  --music-bg: #e8e1d2;
   --surface: #fdfdff;
   --surface-hover: #ffffff;
   --card-footer-bg: #f1f1f7;
 
   --border: #1e1d29;
-  --border-subtle: #c9c8da;
+  --border-subtle: #bcbcd0;
 
   --ink: #1e1d29;
   --ink-muted: #525066;
@@ -101,6 +107,22 @@
 
 [data-section="about"] {
   --section-accent: var(--accent-about);
+}
+
+/* Per-Section Page Backgrounds (Engineering, Games, Music) */
+.site-main[data-page-section="engineering"] {
+  background-color: var(--eng-bg);
+  transition: background-color 200ms ease;
+}
+
+.site-main[data-page-section="games"] {
+  background-color: var(--games-bg);
+  transition: background-color 200ms ease;
+}
+
+.site-main[data-page-section="music"] {
+  background-color: var(--music-bg);
+  transition: background-color 200ms ease;
 }
 
 /* ==========================================================================
@@ -457,7 +479,8 @@ h3 {
 
 .home-section {
   padding: 3.25rem 0;
-  border-bottom: var(--border-w) solid var(--border-subtle);
+  border-bottom: var(--border-w) solid var(--border);
+  transition: background-color 200ms ease, border-color 200ms ease;
 }
 
 .home-section:last-of-type {
