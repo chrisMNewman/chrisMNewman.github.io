@@ -1,10 +1,9 @@
 ---
-layout: collection_page
+layout: games_showcase
 title: Games
 subtitle: "Playable games, prototypes, and game-jam entries."
 permalink: /games/
-collection_name: games
+extra_css: /assets/css/games.css
 ---
 
-<!-- Edit this intro here; add new items by creating .md files in _games/. -->
-Original games, playable prototypes, and notes on mechanics and rendering.
+<!-- Add new games by creating .md files in _games/ (set featured: true on your featured game). -->

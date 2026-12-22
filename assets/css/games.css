@@ -1,0 +1,320 @@
+/* ==========================================================================
+   Games Page — Featured Game Showcase & Full-Page Game Grid
+   Matches Matte Bauhaus + Crisp Ink (2px) + Flat Offset design system.
+   ========================================================================== */
+
+/* Featured Game Showcase
+   -------------------------------------------------------------------------- */
+
+.games-featured-section {
+  margin-bottom: 3rem;
+}
+
+.games-featured {
+  background-color: var(--surface);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.games-featured:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  background-color: var(--surface-hover);
+}
+
+.games-featured-accent {
+  height: 10px;
+  width: 100%;
+  background-color: var(--section-accent);
+  border-bottom: var(--border-w) solid var(--border);
+}
+
+.games-featured-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 480px;
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+  border-bottom: var(--border-w) solid var(--border);
+  text-decoration: none;
+}
+
+.games-featured-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 260ms ease;
+}
+
+.games-featured:hover .games-featured-media img {
+  transform: scale(1.02);
+}
+
+.games-featured-body {
+  padding: 1.75rem 2rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.games-featured-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.games-featured-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.games-featured-pill {
+  padding: 0.16rem 0.54rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--btn-text);
+  background-color: var(--section-accent);
+  border: 1.5px solid var(--border);
+  border-radius: 3px;
+}
+
+.games-featured-title {
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.games-featured-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.games-featured-title a:hover {
+  color: var(--section-accent);
+  opacity: 1;
+}
+
+.games-featured-desc {
+  margin: 0.15rem 0 0;
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+  max-width: var(--prose-width);
+}
+
+.games-featured-tags {
+  margin-top: 0.35rem;
+}
+
+.games-featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: var(--border-w) solid var(--border-subtle);
+}
+
+/* Matte Bauhaus Geometric Placeholders
+   -------------------------------------------------------------------------- */
+
+.games-placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background-image: radial-gradient(var(--border-subtle) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.games-placeholder-badge {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.16rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--btn-text);
+  background-color: var(--section-accent);
+  border: 1.5px solid var(--border);
+  border-radius: 3px;
+}
+
+.games-placeholder-shapes {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.games-ph-shape {
+  display: block;
+  border: var(--border-w) solid var(--border);
+}
+
+.games-ph-shape--circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--section-accent);
+}
+
+.games-ph-shape--square {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background-color: var(--surface);
+  transform: rotate(12deg);
+}
+
+.games-ph-shape--bar {
+  width: 44px;
+  height: 16px;
+  border-radius: 999px;
+  background-color: var(--accent-music);
+}
+
+.games-placeholder-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-align: center;
+  max-width: 42ch;
+}
+
+.games-placeholder--card {
+  gap: 0.55rem;
+  padding: 1rem;
+}
+
+.games-placeholder--card .games-ph-shape--circle {
+  width: 24px;
+  height: 24px;
+}
+
+.games-placeholder--card .games-ph-shape--square {
+  width: 22px;
+  height: 22px;
+}
+
+.games-placeholder--card .games-placeholder-label {
+  font-size: 0.72rem;
+}
+
+/* More Games Section & Grid
+   -------------------------------------------------------------------------- */
+
+.games-more-section {
+  padding-top: 0.25rem;
+}
+
+.games-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.85rem;
+  border-bottom: var(--border-w) solid var(--border);
+}
+
+.games-section-count {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.game-card-accent {
+  height: 8px;
+}
+
+.game-card-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+  border-bottom: var(--border-w) solid var(--border);
+  text-decoration: none;
+}
+
+.game-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 260ms ease;
+}
+
+.game-card:hover .game-card-media img {
+  transform: scale(1.02);
+}
+
+.game-card-body {
+  padding: 1.25rem 1.35rem 1.1rem;
+}
+
+/* Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 720px) {
+  .games-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .games-featured-media {
+    max-height: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .games-featured-section {
+    margin-bottom: 2.25rem;
+  }
+
+  .games-featured-body {
+    padding: 1.25rem 1.25rem 1.35rem;
+    gap: 1.1rem;
+  }
+
+  .games-featured-actions {
+    padding-top: 1rem;
+  }
+
+  .games-section-header {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+}
